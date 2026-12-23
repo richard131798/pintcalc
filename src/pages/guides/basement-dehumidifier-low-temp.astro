@@ -1,0 +1,123 @@
+---
+import GuideArticleLayout from '../../layouts/GuideArticleLayout.astro';
+import TempEfficiencyDiagram from '../../components/TempEfficiencyDiagram.astro';
+---
+
+<GuideArticleLayout
+  title="Basement Dehumidifier Below 65°F: Frost & Sizing"
+  description="Why standard compressor dehumidifiers freeze below 65°F, exact temperature cutoffs for desiccant vs. auto-defrost units, and drainage setups."
+  eyebrow="Basement Engineering Guide"
+  answerFirst="Below 65°F (18.3°C), standard refrigerant dehumidifier coils start frosting and lose 15–50% of their rated DOE 2019 pint capacity. Between 50°F and 64°F, buy a low-temp compressor unit with active auto-defrost and step up one pint tier (e.g., 35 pt to 50 pt); below 50°F (10°C), skip compressors altogether and use a desiccant dehumidifier."
+  datePublished="2026-12-22"
+  dateModified="2026-12-22"
+  pillar={{ title: 'Dehumidifier Size Calculator', href: '/' }}
+  relatedTools={[
+    { title: 'Dehumidifier Size Calculator (with <65°F Frost Alert)', href: '/', desc: 'Enter your basement temperature to automatically factor in low-temp derating.' },
+    { title: 'DOE 2019 Size Chart & 18-Model Spec Table', href: '/chart/#models', desc: 'Compare min operating temperatures and desiccant vs. compressor specs.' },
+    { title: 'Dehumidifier Electricity Cost Calculator', href: '/dehumidifier-electricity-cost/', desc: 'Compare monthly kWh bills for 50-pint compressors vs. desiccant units.' },
+  ]}
+  relatedGuides={[
+    { title: 'Crawl Space Dehumidifier Size Guide (2026)', href: '/guides/dehumidifier-size-for-crawl-space/', desc: 'Encapsulated vs. vented PPD tables and why portable bucket units struggle under low clearance.' },
+    { title: 'CADR vs. ACH: Air Purifier Room Size Guide', href: '/guides/cadr-vs-ach-air-purifier-sizing/', desc: 'Size HEPA air filtration for basement mold spores, allergies, and high ceilings.' },
+  ]}
+>
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Why 65°F is the critical threshold</h2>
+    <p>
+      Compressor dehumidifiers pull room air across refrigerant coils chilled well below the ambient air temperature so water vapor condenses into droplets. When basement air is already 58°F to 62°F, the coil surface drops below 32°F (0°C). Instead of dripping into the collection bucket, moisture freezes onto the fins, blocking airflow and forcing the compressor to shut down repeatedly for defrost cycles.
+    </p>
+    <p>
+      Use our <a href="/" class="font-semibold underline" style="color:var(--accent)">Dehumidifier Size Calculator</a> with your coolest seasonal basement temperature — whenever you enter a value below 65°F, PintCalc automatically flags frost risk and adds a 15% derating buffer between 50°F and 64°F.
+    </p>
+  </section>
+
+  <TempEfficiencyDiagram />
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Temperature cutoff table: Compressor vs. Desiccant</h2>
+    <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead>
+          <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Basement Temp</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Recommended Hardware</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Expected Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">65°F+ (18.3°C+)</td>
+            <td class="px-4 py-2.5">Standard ENERGY STAR compressor</td>
+            <td class="px-4 py-2.5">Full DOE 2019 rated extraction (IEF ~1.85 L/kWh).</td>
+          </tr>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">50°F – 64°F (10°C – 18°C)</td>
+            <td class="px-4 py-2.5">Low-temp compressor (rated to 41°F) + step up 1 pint tier</td>
+            <td class="px-4 py-2.5">15–35% real capacity drop during defrost; continuous drain strongly advised.</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">Below 50°F (&lt;10°C)</td>
+            <td class="px-4 py-2.5">Desiccant dehumidifier (silica rotor)</td>
+            <td class="px-4 py-2.5">Zero coil frosting; steady extraction down to 34°F (uses ~20–30% more watts per liter).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Gravity hose vs. built-in condensate pump</h2>
+    <p>
+      A 50-pint dehumidifier running in a damp basement can fill a standard 1.5-gallon (12-pint) internal bucket every 5.8 to 8 hours. Once the float switch trips, humidity rebounds quickly.
+    </p>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li><strong style="color:var(--ink)">Gravity garden hose (lowest failure rate):</strong> Best if you have a floor drain or sump pit lower than the unit&apos;s drain port. Keep the hose sloped continuously downward with zero upward kinks.</li>
+      <li><strong style="color:var(--ink)">Built-in condensate pump:</strong> Essential for finished basements where water must be lifted 6–15 ft vertically into a utility sink or laundry standpipe. Clean the check valve annually to avoid algae clogs.</li>
+    </ul>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">When a portable dehumidifier is the wrong fix</h2>
+    <p>
+      If your basement floor has standing water after rain or unsealed dirt in an adjacent crawlspace, check our{' '}
+      <a href="/chart/" class="font-semibold underline" style="color:var(--accent)">DOE 2019 Size Chart</a> only after addressing exterior downspout grading and vapor barriers — no residential portable unit can outpace active hydrostatic seepage.
+    </p>
+  </section>
+
+  <section class="space-y-3" id="faq">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Can a standard dehumidifier work in a 55°F basement?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Only if it has an active low-temperature auto-defrost cycle rated down to 41°F, and expect 20–35% lower daily water removal than its 65°F DOE 2019 rating. Stepping up from 35 pints to 50 pints compensates for defrost downtime.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'At what temperature should I switch to a desiccant dehumidifier?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Switch to a desiccant dehumidifier whenever ambient air routinely drops below 50°F (10°C), such as unheated winter garages, cold cellars, or stored boats, because refrigerant coils frost solid near freezing.',
+            },
+          },
+        ],
+      }).replace(/</g, '\\u003c')}
+    />
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Frequently asked questions</h2>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">Can a standard dehumidifier work in a 55°F basement?</summary>
+      <p class="mt-2">Only if it has an active low-temperature auto-defrost cycle rated down to 41°F, and expect 20–35% lower daily water removal than its 65°F DOE 2019 rating. Stepping up from 35 pints to 50 pints compensates for defrost downtime.</p>
+    </details>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">At what temperature should I switch to a desiccant dehumidifier?</summary>
+      <p class="mt-2">Switch to a desiccant dehumidifier whenever ambient air routinely drops below 50°F (10°C), such as unheated winter garages, cold cellars, or stored boats, because refrigerant coils frost solid near freezing.</p>
+    </details>
+  </section>
+</GuideArticleLayout>

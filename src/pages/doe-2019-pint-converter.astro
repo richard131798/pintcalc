@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolLandingGuide from '../components/ToolLandingGuide.astro';
+import TopicClusterLinks from '../components/TopicClusterLinks.astro';
+import DoeShiftDiagram from '../components/DoeShiftDiagram.astro';
+import MicroFeedbackBar from '../components/MicroFeedbackBar.astro';
+import { SITE } from '../config/site';
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PintCalc DOE 2019 Pint & Liter Converter',
+  description: 'Instant 3-way converter between DOE 2019 dehumidifier pints (65°F), legacy pre-2019 pints (80°F), and metric liters per day.',
+  url: `${SITE.url}/doe-2019-pint-converter/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (Browser-Based)',
+  offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'DOE 2019 Pint Converter', item: `${SITE.url}/doe-2019-pint-converter/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="DOE 2019 Pint & Liter Dehumidifier Converter"
+  description="Convert legacy pre-2019 dehumidifier pint labels (70-pint, 50-pint, 30-pint) into modern DOE 2019 pints/day and metric liters/day instantly."
+  jsonLd={[appLd, breadcrumbLd]}
+>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 pt-6 sm:pt-8 pb-4 space-y-5" data-track-sec="doe-pint-converter">
+    <div class="space-y-1 border-b pb-4" style="border-color:var(--border)">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">U.S. DOE 10 CFR Part 430 · 3-Way Unit Converter</p>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--ink)">DOE 2019 Pint ↔ Pre-2019 ↔ Liters/Day Converter</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-7 ui-card p-5 space-y-4">
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold" style="color:var(--muted)">Common replacements (click to convert)</span>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-cpreset="pre2019:70" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent)">Old 70-Pint → DOE 2019</button>
+            <button type="button" data-cpreset="pre2019:50" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Old 50-Pint → DOE 2019</button>
+            <button type="button" data-cpreset="pre2019:30" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Old 30-Pint → DOE 2019</button>
+            <button type="button" data-cpreset="liters:20" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">EU 20 L/day → US Pints</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Input Rating Standard</span>
+            <select id="conv-from" name="conv_from" class="w-full rounded-lg border px-3 py-2 text-sm" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">
+              <option value="pre2019" selected>Legacy Pre-2019 US Pints (80°F)</option>
+              <option value="doe2019">Modern DOE 2019 US Pints (65°F)</option>
+              <option value="liters">Metric Liters / Day (L/24h)</option>
+            </select>
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Rating Value</span>
+            <input id="conv-val" name="conv_val" type="number" min="5" max="300" step="0.5" value="70" class="w-full rounded-lg border px-3 py-2 font-mono text-sm font-bold tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+        </div>
+
+        <p class="text-xs leading-relaxed" style="color:var(--muted)">
+          Tip: If your old dehumidifier was manufactured before June 13, 2019 (most white Frigidaire, GE, or Danby units from 2012–2018), select <strong>Legacy Pre-2019 US Pints</strong> to find the exact modern retail replacement tier.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 ui-card p-5 space-y-4" style="background:var(--surface-alt)">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color:var(--border)">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">Equivalent Ratings</span>
+          <span id="conv-tier-badge" class="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent)">50-pt Retail Tier</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[10px] font-semibold uppercase" style="color:var(--muted)">DOE 2019</div>
+            <div id="conv-out-doe" class="mt-1 font-mono text-xl font-extrabold tabular-nums" style="color:var(--accent)">49.3</div>
+            <div class="text-[10px]" style="color:var(--muted)">pt / day</div>
+          </div>
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[10px] font-semibold uppercase" style="color:var(--muted)">Pre-2019</div>
+            <div id="conv-out-pre" class="mt-1 font-mono text-xl font-extrabold tabular-nums" style="color:var(--ink)">70.0</div>
+            <div class="text-[10px]" style="color:var(--muted)">pt / day</div>
+          </div>
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[10px] font-semibold uppercase" style="color:var(--muted)">Metric</div>
+            <div id="conv-out-liters" class="mt-1 font-mono text-xl font-extrabold tabular-nums" style="color:var(--ink)">23.3</div>
+            <div class="text-[10px]" style="color:var(--muted)">L / day</div>
+          </div>
+        </div>
+
+        <p id="conv-summary-note" class="text-xs leading-relaxed" style="color:var(--body)">
+          Closest modern ENERGY STAR retail size: <strong>50-Pint DOE 2019</strong> (~550 W typical draw).
+        </p>
+
+        <a href="/" class="ui-btn-primary block w-full px-4 py-2.5 text-center text-xs font-semibold">Size by Room Area &amp; Temp →</a>
+      </div>
+    </div>
+
+    <p class="text-xs text-center" style="color:var(--muted)">
+      Runs 100% locally in your browser — zero server uploads.{' '}
+      <a href="/data-handling/" class="underline font-semibold" style="color:var(--accent)">Data Handling</a>
+    </p>
+    <MicroFeedbackBar />
+    <DoeShiftDiagram />
+  </section>
+
+  <ToolLandingGuide
+    toolName="PintCalc DOE 2019 Pint Converter"
+    lastTested="2026-12-22"
+    answerSummary="To convert a legacy pre-2019 dehumidifier rating (80°F test) to a modern DOE 2019 rating (65°F test), divide by 1.42: an old 70-pint unit equals a modern 50-pint unit (23.7 L/day), an old 50-pint equals a modern 35-pint (16.6 L/day), and an old 30-pint equals a modern 20–22 pint unit (9.5–10.4 L/day)."
+    steps={[
+      { title: 'Pick the label standard you have', detail: 'Choose Legacy Pre-2019 if replacing an older pre-2019 U.S. model, DOE 2019 for current U.S./Canada boxes, or Metric Liters/Day for UK, EU, and Australian listings.' },
+      { title: 'Enter the pint or liter number', detail: 'Type the numeric capacity printed on the box or nameplate (e.g., 70, 50, 35, or 20).' },
+      { title: 'Shop by the Closest Retail Tier badge', detail: 'North American portable dehumidifiers are sold in standardized 20, 22, 30, 35, and 50-pint DOE 2019 brackets.' },
+    ]}
+    workedExample={{
+      scenario: 'Replacing a 2016-era 70-pint basement dehumidifier with an equivalent modern ENERGY STAR model in 2026.',
+      inputs: [
+        { label: 'Old Box Label (Pre-2019)', value: '70 Pints / Day (80°F, 60% RH)' },
+      ],
+      outputs: [
+        { label: 'DOE 2019 Equivalent', value: '49.3 Pints → 50-Pint Tier (65°F, 60% RH)' },
+        { label: 'Metric Equivalent', value: '23.3–23.7 Liters / Day' },
+      ],
+      note: 'Buying a modern 70-pint commercial dehumidifier to replace an old 70-pint portable unit means spending $1,200+ for ~95 pre-2019 pints of capacity you likely do not need.',
+    }}
+    methodology={{
+      summary: 'Uses the exact U.S. liquid pint conversion factor (1 pint = 0.473176 liters) and the empirically observed 1.42× DOE Appendix X1 transition ratio between the legacy 80°F/60% RH test chamber and the current 65°F/60% RH chamber.',
+      formula: 'DOE_2019_Pints = Pre_2019_Pints / 1.42\nLiters_Per_Day = DOE_2019_Pints × 0.473176',
+      sources: [
+        { label: 'U.S. DOE 10 CFR Part 430 Subpart B Appendix X1', url: 'https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-B/appendix-Appendix%20X1%20to%20Subpart%20B%20of%20Part%20430' },
+        { label: 'ENERGY STAR Dehumidifier Rating Changes Explained', url: 'https://www.energystar.gov/products/dehumidifiers' },
+      ],
+    }}
+    limitations={[
+      'The 1.42× ratio applies to pre-2019 80°F / 60% RH labels — NOT to "saturation" claims tested at 90°F–95°F and 80%–90% RH (which can read 2.0× to 2.4× higher than DOE 2019).',
+      'UK and EU 20 L/day dehumidifiers are frequently tested at 30°C / 80% RH (EN 810), which inflates their liter figure compared to the cooler 18.3°C (65°F) / 60% RH DOE standard; check the spec sheet test condition before comparing directly.',
+    ]}
+    concept={{
+      heading: 'How to spot misleading saturation pint claims on marketplace listings',
+      paragraphs: [
+        'Federal law requires U.S. retail boxes and EnergyGuide labels to state the DOE 2019 (65°F, 60% RH) pint rating, yet third-party online listings routinely put a much larger "Max / Saturation" number (tested at 86°F–95°F and 80%–90% RH) in the product title.',
+        'Whenever a compact portable unit under $220 claims "80 pints" or "4,500 sq ft coverage," scroll down to the EnergyGuide yellow label or product specification table and look specifically for the 65°F / 60% RH DOE rating — that is the only apples-to-apples number.',
+      ],
+    }}
+    faqs={[
+      {
+        question: 'What is the new equivalent of an old 70-pint dehumidifier?',
+        answer: 'A modern 50-pint DOE 2019 dehumidifier is the direct replacement for an older pre-2019 70-pint unit. Both extract roughly 23.7 liters per day in real 65°F basement conditions.',
+      },
+      {
+        question: 'What is the new equivalent of an old 50-pint dehumidifier?',
+        answer: 'A modern 35-pint DOE 2019 dehumidifier (~16.6 L/day) matches an older pre-2019 50-pint unit.',
+      },
+    ]}
+  />
+
+  <TopicClusterLinks
+    heading="Next steps after converting your pint rating"
+    pillar={{ title: 'Dehumidifier Size Calculator', href: '/' }}
+    relatedTools={[
+      { title: 'Dehumidifier Size Calculator (Room Area & Temp)', href: '/', desc: 'Verify whether your converted pint size actually fits your room and basement temperature.' },
+      { title: 'Full DOE 2019 Size Chart & 18 Model Specs', href: '/chart/', desc: 'Compare 18 real models side by side with wattage, pumps, and honest trade-offs.' },
+      { title: 'Dehumidifier Electricity Cost Calculator', href: '/dehumidifier-electricity-cost/', desc: 'Estimate monthly kWh bills for 20, 35, and 50-pint units.' },
+    ]}
+    relatedGuides={[
+      { title: 'Basement Dehumidifier Below 65°F Guide', href: '/guides/basement-dehumidifier-low-temp/', desc: 'Understand low-temp frost cutoffs and desiccant alternatives.' },
+    ]}
+  />
+
+  <script>
+    import { convertDehumidifierRating } from '../lib/sizing-engine';
+
+    const fromEl = document.getElementById('conv-from') as HTMLSelectElement | null;
+    const valEl = document.getElementById('conv-val') as HTMLInputElement | null;
+
+    function calc() {
+      if (!fromEl || !valEl) return;
+      const from = fromEl.value as 'doe2019' | 'pre2019' | 'liters';
+      const val = Number(valEl.value) || 70;
+      const res = convertDehumidifierRating({ value: val, from });
+      const setTxt = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('conv-out-doe', res.doe2019Pints.toFixed(1));
+      setTxt('conv-out-pre', res.pre2019Pints.toFixed(1));
+      setTxt('conv-out-liters', res.litersPerDay.toFixed(1));
+      setTxt('conv-tier-badge', `${res.closestRetailTier}-pt Retail Tier`);
+      const noteEl = document.getElementById('conv-summary-note');
+      if (noteEl) {
+        noteEl.innerHTML = `Closest modern ENERGY STAR retail size: <strong>${res.closestRetailTier}-Pint DOE 2019</strong> (~${res.typicalWatts} W typical draw).`;
+      }
+    }
+
+    fromEl?.addEventListener('change', calc);
+    valEl?.addEventListener('input', calc);
+    document.querySelectorAll<HTMLButtonElement>('[data-cpreset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [f, v] = (btn.dataset.cpreset || '').split(':');
+        if (fromEl && valEl && f && v) {
+          fromEl.value = f;
+          valEl.value = v;
+          calc();
+        }
+      });
+    });
+    calc();
+  </script>
+</BaseLayout>

@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/guides/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Indoor Humidity & Air Sizing Guides"
+  description="Practical engineering walkthroughs, DOE 2019 sizing tables, 18-model spec benchmarks, and low-temperature basement checklists from PintCalc."
+  canonical={`${SITE.url}/guides/`}
+  jsonLd={[breadcrumbLd]}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8 text-sm leading-relaxed" style="color:var(--muted)">
+    <header class="space-y-2 border-b pb-5" style="border-color:var(--border)">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--accent)">Engineering Guides &amp; Tools</p>
+      <h1 class="font-display text-3xl font-bold tracking-tight" style="color:var(--ink)">PintCalc Guides, Calculators &amp; Reference Tables</h1>
+      <p>
+        Actionable residential indoor-air walkthroughs grounded in U.S. DOE 10 CFR Part 430, ENERGY STAR IEF v5.0, and ANSI/AHAM AC-1 standards. Read how we verify every formula in our{' '}
+        <a href="/editorial-policy/" class="underline font-semibold" style="color:var(--accent)">Editorial Policy</a>.
+      </p>
+    </header>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Basement Guide</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/guides/basement-dehumidifier-low-temp/" class="hover:underline">Basement Dehumidifiers Below 65°F: Frost &amp; Desiccant Guide</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Exact temperature cutoffs where compressor coils freeze, when to step up a pint tier, and gravity drain vs. condensate pump trade-offs.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Crawl Space Guide</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/guides/dehumidifier-size-for-crawl-space/" class="hover:underline">Crawl Space Dehumidifier Size Guide (2026)</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Encapsulated vs. vented sizing tables (55–120 PPD), why portable bucket units fail under low clearance, and 3 worked crawl space calculations.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Air Filtration Guide</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/guides/cadr-vs-ach-air-purifier-sizing/" class="hover:underline">CADR vs. ACH: Air Purifier Room Size Guide</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Exact CFM and m³/h formula for 4.0–6.0 ACH, why the AHAM 2/3 rule misses 10 ft ceilings, and how to size for quiet sleep mode.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Structured Dataset</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/chart/" class="hover:underline">DOE 2019 Size Chart &amp; 18-Model Spec Dataset (CSV / JSON)</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Full room-area sizing matrix in sq ft, m², US pints/day, liters/day, plus 18 residential, desiccant, and crawlspace model specs.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Interactive Calculator</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/" class="hover:underline">Dehumidifier Size Calculator &amp; Existing-Unit Checker</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Size a new dehumidifier or test if your current unit is undersized, with ceiling scaling, &lt;65°F frost alerts, bucket fill time, and PNG spec card export.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Interactive Calculator</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/dehumidifier-electricity-cost/" class="hover:underline">Dehumidifier Electricity Cost Calculator</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Estimate daily kWh, monthly electric bills, and 6-month humid season operating costs by unit wattage and local utility rate.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Unit Converter</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/doe-2019-pint-converter/" class="hover:underline">DOE 2019 ↔ Pre-2019 ↔ Liters/Day Pint Converter</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Instantly convert legacy 70-pint or 50-pint labels (80°F test) or EU liters/day specs to modern DOE 2019 retail tiers.
+        </p>
+      </article>
+
+      <article class="ui-card p-5 space-y-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">Interactive Calculator</p>
+        <h2 class="text-base font-bold" style="color:var(--ink)">
+          <a href="/cadr-air-purifier/" class="hover:underline">CADR Air Purifier Room Size Calculator</a>
+        </h2>
+        <p class="text-xs leading-relaxed">
+          Compute required Smoke CADR in CFM and m³/h for 4.0 to 6.0 air changes per hour across custom ceiling heights.
+        </p>
+      </article>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="font-display text-lg font-bold" style="color:var(--ink)">Primary Standards Covered on PintCalc</h2>
+      <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Standard</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Test Baseline</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">PintCalc Tool / Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2 font-mono">DOE 10 CFR 430 App. X1</td><td class="px-4 py-2">65°F (18.3°C), 60% RH</td><td class="px-4 py-2"><a href="/" class="underline font-semibold" style="color:var(--accent)">Dehumidifier Calculator</a></td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2 font-mono">ENERGY STAR IEF v5.0</td><td class="px-4 py-2">≥ 1.85 L/kWh (≤50 pt)</td><td class="px-4 py-2"><a href="/dehumidifier-electricity-cost/" class="underline font-semibold" style="color:var(--accent)">Electricity Cost Calc</a></td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2 font-mono">DOE Transition Mapping</td><td class="px-4 py-2">65°F DOE vs 80°F Pre-2019 (1.42×)</td><td class="px-4 py-2"><a href="/doe-2019-pint-converter/" class="underline font-semibold" style="color:var(--accent)">DOE Pint Converter</a></td></tr>
+            <tr><td class="px-4 py-2 font-mono">ANSI / AHAM AC-1</td><td class="px-4 py-2">4.8 ACH at 8 ft ceiling (2/3 rule)</td><td class="px-4 py-2"><a href="/cadr-air-purifier/" class="underline font-semibold" style="color:var(--accent)">CADR Purifier Calculator</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="font-display text-lg font-bold" style="color:var(--ink)">Five-Step Pre-Purchase Checklist for Damp Basements</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm">
+        <li><strong style="color:var(--ink)">Verify the test temperature on the spec sheet:</strong> Ignore "4,500 sq ft" or "80-pint saturation" headlines on marketplace listings and check the EnergyGuide 65°F / 60% RH DOE 2019 pint rating.</li>
+        <li><strong style="color:var(--ink)">Measure your coolest seasonal room temperature:</strong> If your basement drops below 65°F in spring or fall, require active auto-defrost and size up one tier; below 50°F, switch to a silica-rotor desiccant unit.</li>
+        <li><strong style="color:var(--ink)">Plan continuous drainage before unboxing:</strong> A 50-pint unit fills a 1.5-gallon bucket every 5.8 hours under load. Use a gravity hose into a floor drain or buy a built-in condensate pump model.</li>
+        <li><strong style="color:var(--ink)">Set target humidity to 45%–50% RH (not 35%):</strong> Dropping from 50% down to 35% RH adds roughly 30% to monthly electricity bills with minimal added mold protection.</li>
+        <li><strong style="color:var(--ink)">Pair with HEPA filtration only after humidity is controlled:</strong> Once relative humidity stays under 50%, size an air purifier separately with our <a href="/cadr-air-purifier/" class="underline font-semibold" style="color:var(--accent)">CADR Calculator</a> to capture lingering spores and dust.</li>
+      </ol>
+    </div>
+
+    <div class="rounded-xl border p-4 space-y-2 text-xs" style="background:var(--surface-alt);border-color:var(--border)">
+      <h3 class="font-bold" style="color:var(--ink)">How to choose between a dehumidifier and an air purifier</h3>
+      <p>
+        Humidity control and particulate filtration solve different indoor air problems. If indoor relative humidity stays above 55% RH in summer or basement walls feel damp at 58°F–64°F, start with a DOE 2019 sized dehumidifier to keep moisture between 40% and 50% RH (below the mold germination threshold). Once humidity is controlled, use the CADR Air Purifier Calculator to size HEPA airflow at 4.8 to 5.0 air changes per hour for dust, pollen, pet dander, or wildfire smoke.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

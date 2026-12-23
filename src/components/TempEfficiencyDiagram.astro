@@ -1,0 +1,121 @@
+---
+/**
+ * Original Inline SVG Engineering Diagram:
+ * Refrigerant Compressor vs. Silica-Rotor Desiccant Efficiency Across 35°F–80°F
+ */
+---
+<figure class="rounded-xl border p-4 sm:p-5 space-y-3" style="background:var(--surface);border-color:var(--border)">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <p class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color:var(--accent)">Operating Envelope · Frost Cutoff Physics</p>
+      <h3 class="font-display text-sm sm:text-base font-bold" style="color:var(--ink)">Compressor vs. Desiccant Moisture Removal Across Ambient Temperature</h3>
+    </div>
+    <div class="flex items-center gap-3 text-[11px] font-mono" style="color:var(--muted)">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-4 rounded-sm" style="background:var(--accent)"></span>
+        Compressor (% of rated)
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-4 rounded-sm" style="background:#D97706"></span>
+        Desiccant (flat rotor)
+      </span>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <svg
+      viewBox="0 0 640 235"
+      role="img"
+      aria-label="Line chart comparing refrigerant compressor dehumidifier extraction efficiency dropping sharply below 65 degrees Fahrenheit and stalling below 50 degrees Fahrenheit against a flat desiccant rotor curve"
+      class="w-full h-auto min-w-[460px]"
+    >
+      {/* Zone shading: <50°F Desiccant Zone (x: 68..214) */}
+      <rect x="68" y="20" width="146" height="165" fill="#DC2626" opacity="0.07" />
+      {/* Zone shading: 50°F–65°F Frost Caution Zone (x: 214..360) */}
+      <rect x="214" y="20" width="146" height="165" fill="#D97706" opacity="0.08" />
+      {/* Zone shading: >=65°F Optimal Compressor Zone (x: 360..580) */}
+      <rect x="360" y="20" width="220" height="165" fill="#0E7490" opacity="0.05" />
+
+      {/* Horizontal gridlines (0%, 25%, 50%, 75%, 100%, 125%) */}
+      {[
+        { label: '125%', y: 30 },
+        { label: '100%', y: 61 },
+        { label: '75%', y: 92 },
+        { label: '50%', y: 123 },
+        { label: '25%', y: 154 },
+        { label: '0%', y: 185 },
+      ].map((g) => (
+        <g>
+          <line x1="68" y1={g.y} x2="580" y2={g.y} stroke="currentColor" stroke-opacity="0.12" />
+          <text x="58" y={g.y + 3.5} text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--muted)">
+            {g.label}
+          </text>
+        </g>
+      ))}
+
+      {/* Threshold vertical dividers */}
+      <line x1="214" y1="20" x2="214" y2="185" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3" />
+      <line x1="360" y1="20" x2="360" y2="185" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3" />
+
+      {/* Zone labels at top */}
+      <text x="141" y="34" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter, sans-serif" fill="#DC2626">
+        &lt;50°F: Desiccant Only
+      </text>
+      <text x="287" y="34" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter, sans-serif" fill="#B45309">
+        50–64°F: Frost Caution
+      </text>
+      <text x="470" y="34" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter, sans-serif" fill="var(--accent)">
+        65°F+: Full Compressor Efficiency
+      </text>
+
+      {/* Compressor curve: 35°F(5%) -> 45°F(15%) -> 50°F(38%) -> 58°F(68%) -> 65°F(100% DOE) -> 75°F(122%) -> 80°F(132%) */}
+      <path
+        d="M 68 179 L 165 166 L 214 138 L 292 100 L 360 61 L 470 40 L 580 28"
+        fill="none"
+        stroke="var(--accent)"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      {/* Key data dots on Compressor curve */}
+      <circle cx="214" cy="138" r="4" fill="var(--accent)" />
+      <circle cx="360" cy="61" r="4.5" fill="var(--accent)" />
+      <text x="368" y="57" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="var(--accent)">
+        DOE 2019 Test (65°F = 100%)
+      </text>
+
+      {/* Desiccant curve: steady ~72–78% across cold temps */}
+      <path
+        d="M 68 96 L 214 93 L 360 90 L 580 88"
+        fill="none"
+        stroke="#D97706"
+        stroke-width="2.5"
+        stroke-dasharray="6 4"
+        stroke-linecap="round"
+      />
+      <text x="76" y="88" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="#B45309">
+        Desiccant rotor (steady)
+      </text>
+
+      {/* X-axis ticks */}
+      {[
+        { label: '35°F (2°C)', x: 68 },
+        { label: '50°F (10°C)', x: 214 },
+        { label: '65°F (18°C)', x: 360 },
+        { label: '75°F (24°C)', x: 470 },
+        { label: '80°F (27°C)', x: 580 },
+      ].map((t) => (
+        <text x={t.x} y="206" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--muted)">
+          {t.label}
+        </text>
+      ))}
+      <text x="324" y="224" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="var(--muted)">
+        Ambient Room Temperature (Relative Humidity held at 60% RH)
+      </text>
+    </svg>
+  </div>
+
+  <figcaption class="text-xs leading-relaxed" style="color:var(--muted)">
+    At <strong>65°F</strong>, a compressor dehumidifier delivers 100% of its DOE 2019 label at ~1.85 L/kWh. At <strong>50°F</strong>, frost cycling slashes real compressor output below 40%, where a silica-rotor desiccant unit overtakes it cleanly.
+  </figcaption>
+</figure>

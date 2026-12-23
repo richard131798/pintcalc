@@ -1,0 +1,838 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolLandingGuide from '../components/ToolLandingGuide.astro';
+import TopicClusterLinks from '../components/TopicClusterLinks.astro';
+import MicroFeedbackBar from '../components/MicroFeedbackBar.astro';
+import DoeShiftDiagram from '../components/DoeShiftDiagram.astro';
+import TempEfficiencyDiagram from '../components/TempEfficiencyDiagram.astro';
+import EmbedWidgetSnippets from '../components/EmbedWidgetSnippets.astro';
+import { SITE } from '../config/site';
+import { buildHomeJsonLd } from '../lib/home-schema';
+import { matchModelsForResult } from '../lib/models-data';
+
+const homeJsonLd = buildHomeJsonLd();
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Dehumidifier Size Calculator', item: `${SITE.url}/` },
+  ],
+};
+const initialMatches = matchModelsForResult(30, 'normal', false);
+---
+
+<BaseLayout
+  title="Dehumidifier Size Calculator (DOE 2019 & Metric)"
+  description="Calculate exact DOE 2019 dehumidifier pint capacity (pints/day & L/day), pre-2019 equivalent, <65°F frost warning, bucket fill time, and power cost."
+  jsonLd={[...homeJsonLd, breadcrumbLd]}
+>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 sm:pt-8 pb-6 space-y-5" data-track-sec="dehumidifier-calculator">
+    <!-- Compact Page Header -->
+    <div class="flex flex-wrap items-end justify-between gap-3 border-b pb-4" style="border-color:var(--border)">
+      <div class="space-y-1 max-w-2xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">DOE 2019 Standard · 65°F / 60% RH Baseline</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--ink)">Dehumidifier Size Calculator</h1>
+      </div>
+      <!-- US / Metric Unit Toggle -->
+      <div class="inline-flex rounded-lg border p-0.5 text-xs font-semibold" style="background:var(--surface-alt);border-color:var(--border)" role="group" aria-label="Measurement system">
+        <button type="button" id="unit-us" class="rounded-md px-3 py-1.5 cursor-pointer" style="background:var(--surface);color:var(--ink)">US (sq ft · Pints · °F)</button>
+        <button type="button" id="unit-metric" class="rounded-md px-3 py-1.5 cursor-pointer" style="color:var(--muted)">Metric (m² · L/day · °C)</button>
+      </div>
+    </div>
+
+    <!-- Primary First-Screen Interactive Workbench -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Inputs (7 cols) -->
+      <div class="lg:col-span-7 ui-card p-4 sm:p-5 space-y-4">
+        <!-- Mode Switcher: Size New Unit vs Check Existing Unit -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color:var(--border)">
+          <div class="inline-flex rounded-lg border p-0.5 text-xs font-semibold" style="background:var(--surface-alt);border-color:var(--border)" role="tablist" aria-label="Calculator mode">
+            <button type="button" role="tab" aria-selected="true" id="mode-size" class="rounded-md px-3 py-1.5 cursor-pointer" style="background:var(--surface);color:var(--ink)">Size a New Unit</button>
+            <button type="button" role="tab" aria-selected="false" id="mode-check" class="rounded-md px-3 py-1.5 cursor-pointer" style="color:var(--muted)">Check My Existing Unit</button>
+          </div>
+          <span class="font-mono text-[11px]" style="color:var(--muted)">URL sync active</span>
+        </div>
+
+        <!-- Reverse Mode Input (hidden unless 'Check My Existing Unit' tab selected) -->
+        <div id="pc-existing-row" class="hidden rounded-lg border p-3 space-y-2" style="background:var(--accent-soft);border-color:color-mix(in srgb, var(--accent) 35%, transparent)">
+          <div class="flex items-center justify-between gap-3">
+            <label for="pc-existing-pints" class="text-xs font-bold" style="color:var(--accent)">
+              Your Current Unit Rating (<span id="lbl-existing-unit">DOE 2019 Pints/Day</span>)
+            </label>
+            <input
+              id="pc-existing-pints"
+              name="existing_pints"
+              type="number"
+              min="5"
+              max="150"
+              step="1"
+              value="22"
+              class="w-24 rounded-lg border px-2.5 py-1 text-right font-mono text-sm font-bold tabular-nums"
+              style="background:var(--surface);border-color:var(--border);color:var(--ink)"
+            />
+          </div>
+          <p class="text-[11px]" style="color:var(--body)">
+            Check the EnergyGuide sticker or back plate. If bought before June 2019, divide the old label by 1.42 first (or use our <a href="/doe-2019-pint-converter/" class="underline font-semibold" style="color:var(--accent)">DOE Pint Converter</a>).
+          </p>
+        </div>
+
+        <!-- Quick Room Presets -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span style="color:var(--muted)">Quick room presets</span>
+            <span class="font-mono text-[11px]" style="color:var(--muted)">Instant recalculate</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-preset="bedroom" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Bedroom (350 sq ft)</button>
+            <button type="button" data-preset="living" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Living Area (1,200 sq ft)</button>
+            <button type="button" data-preset="basement" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Cool Basement (1,800 sq ft · 58°F)</button>
+            <button type="button" data-preset="crawlspace" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Crawlspace (1,500 sq ft · 52°F)</button>
+            <button type="button" data-preset="coldgarage" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Cold Garage (600 sq ft · 45°F)</button>
+          </div>
+        </div>
+
+        <!-- Room Area Slider + Number Input -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-3">
+            <label for="pc-area" class="text-xs font-semibold" style="color:var(--ink)">
+              Floor Area (<span id="lbl-area-unit">sq ft</span>)
+            </label>
+            <input
+              id="pc-area"
+              name="area"
+              type="number"
+              min="50"
+              max="10000"
+              step="10"
+              value="1200"
+              class="w-28 rounded-lg border px-2.5 py-1 text-right font-mono text-sm font-bold tabular-nums"
+              style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)"
+            />
+          </div>
+          <input id="pc-area-range" type="range" min="100" max="4500" step="50" value="1200" class="w-full accent-cyan-700 cursor-pointer" aria-label="Floor area slider" />
+          <div class="flex justify-between font-mono text-[10px]" style="color:var(--muted)">
+            <span id="lbl-range-min">100 sq ft</span>
+            <span id="lbl-range-mid">2,250 sq ft</span>
+            <span id="lbl-range-max">4,500+ sq ft</span>
+          </div>
+        </div>
+
+        <!-- Dampness Severity (4 AHAM Levels) -->
+        <div class="space-y-2">
+          <span class="block text-xs font-semibold" style="color:var(--ink)">Moisture / Dampness Condition</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="pc-damp-group">
+            <button type="button" data-damp="moderately_damp" class="rounded-lg border p-2.5 text-left cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border)">
+              <div class="font-bold" style="color:var(--ink)">Moderately Damp</div>
+              <div class="text-[11px] mt-0.5" style="color:var(--muted)">Humid weather only</div>
+            </button>
+            <button type="button" data-damp="very_damp" class="rounded-lg border p-2.5 text-left cursor-pointer spring-press" style="background:var(--accent-soft);border-color:var(--accent)">
+              <div class="font-bold" style="color:var(--accent)">Very Damp</div>
+              <div class="text-[11px] mt-0.5" style="color:var(--muted)">Musty odor, damp walls</div>
+            </button>
+            <button type="button" data-damp="wet" class="rounded-lg border p-2.5 text-left cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border)">
+              <div class="font-bold" style="color:var(--ink)">Wet</div>
+              <div class="text-[11px] mt-0.5" style="color:var(--muted)">Sweating walls / pipes</div>
+            </button>
+            <button type="button" data-damp="extremely_wet" class="rounded-lg border p-2.5 text-left cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border)">
+              <div class="font-bold" style="color:var(--ink)">Extremely Wet</div>
+              <div class="text-[11px] mt-0.5" style="color:var(--muted)">Standing water / seepage</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ceiling Height, Ambient Temp & Power Rate -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Ceiling (<span id="lbl-ceil-unit">ft</span>)</span>
+            <input id="pc-ceiling" name="ceiling" type="number" min="6" max="24" step="0.5" value="8" class="w-full rounded-lg border px-2.5 py-2 font-mono text-sm tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Temp (<span id="lbl-temp-unit">°F</span>)</span>
+            <input id="pc-temp" name="ambient_temp" type="number" min="35" max="105" step="1" value="68" class="w-full rounded-lg border px-2.5 py-2 font-mono text-sm tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Power ($/kWh)</span>
+            <input id="pc-rate" name="electricity_rate" type="number" min="0.05" max="1.00" step="0.01" value="0.16" class="w-full rounded-lg border px-2.5 py-2 font-mono text-sm tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Right Live Telemetry Output (5 cols) -->
+      <div id="pc-result-panel" class="lg:col-span-5 ui-card p-5 space-y-4 scroll-mt-16" style="background:var(--surface-alt)">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color:var(--border)">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">Recommended Capacity</span>
+          <span id="out-badge" class="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent)">DOE 2019</span>
+        </div>
+
+        <!-- Reverse Mode Verdict Banner (only visible in Check Existing Unit mode) -->
+        <div id="out-existing-box" class="hidden rounded-lg border p-3 text-xs space-y-1" style="background:var(--surface);border-color:var(--accent)">
+          <div id="out-existing-title" class="font-bold" style="color:var(--ink)">Checking your existing unit...</div>
+          <p id="out-existing-detail" class="leading-relaxed" style="color:var(--muted)"></p>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-baseline gap-2">
+            <span id="out-doe-pints" class="font-display text-4xl sm:text-5xl font-extrabold tabular-nums" style="color:var(--ink)">30</span>
+            <span id="out-primary-unit" class="text-base font-bold" style="color:var(--muted)">Pints / Day</span>
+          </div>
+          <p id="out-unit-class" class="text-xs font-medium" style="color:var(--body)">Medium-room portable unit (continuous drain optional)</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">Metric Equivalent</div>
+            <div id="out-liters" class="mt-0.5 font-mono text-sm sm:text-base font-bold tabular-nums" style="color:var(--ink)">14.2 L/day</div>
+          </div>
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">Pre-2019 Label</div>
+            <div id="out-legacy" class="mt-0.5 font-mono text-sm sm:text-base font-bold tabular-nums" style="color:var(--ink)">~43 Pints</div>
+          </div>
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">Est. Power / Cost</div>
+            <div id="out-cost" class="mt-0.5 font-mono text-sm sm:text-base font-bold tabular-nums" style="color:var(--ink)">368 W · $21.20/mo</div>
+          </div>
+          <div class="rounded-lg border p-2.5" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">1.5-Gal Bucket Fills</div>
+            <div id="out-bucket" class="mt-0.5 font-mono text-sm sm:text-base font-bold tabular-nums" style="color:var(--ink)">~9.6 hrs</div>
+          </div>
+        </div>
+
+        <!-- Low-Temp Frost Alert Banner -->
+        <div id="out-frost-box" class="rounded-lg border p-3 text-xs space-y-1" style="background:var(--surface);border-color:var(--border)">
+          <div id="out-frost-title" class="font-bold" style="color:var(--ink)">Operating temp check: Normal (≥65°F)</div>
+          <p id="out-frost-note" class="leading-relaxed" style="color:var(--muted)">Standard refrigerant compressor dehumidifiers run at full rated DOE 2019 efficiency at 65°F (18.3°C) or warmer.</p>
+        </div>
+
+        <!-- Action Row: Copy Spec, Share Link, Download PNG Card -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" id="btn-copy-spec" class="ui-btn-primary px-2.5 py-2 text-xs font-semibold cursor-pointer">Copy Spec</button>
+          <button type="button" id="btn-copy-link" class="rounded-lg border px-2.5 py-2 text-xs font-semibold cursor-pointer spring-press" style="background:var(--surface);border-color:var(--border);color:var(--ink)">Share Link</button>
+          <button type="button" id="btn-dl-png" class="rounded-lg border px-2.5 py-2 text-xs font-semibold cursor-pointer spring-press" style="background:var(--surface);border-color:var(--border);color:var(--ink)">Save PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-Line Honest Data Note directly beneath tool -->
+    <p class="text-xs text-center" style="color:var(--muted)">
+      Runs 100% locally in your browser — room inputs are never uploaded or used for AI training.{' '}
+      <a href="/data-handling/" class="underline font-semibold" style="color:var(--accent)">How We Handle Your Data</a>
+    </p>
+
+    <!-- Dynamic Tier-Matched Hardware Spec Shortlist (Conversion & Decision Value) -->
+    <div id="pc-model-shortlist" class="ui-card p-5 space-y-3.5 embed-hide" data-track-sec="tier-matched-models">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b pb-3" style="border-color:var(--border)">
+        <div class="space-y-0.5">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color:var(--accent)">Spec-Matched Hardware Shortlist</p>
+          <h2 id="match-heading" class="font-display text-base sm:text-lg font-bold" style="color:var(--ink)">{initialMatches.tierHeading}</h2>
+          <p id="match-reason" class="text-xs" style="color:var(--muted)">{initialMatches.tierReason}</p>
+        </div>
+        <a href="/chart/#models" class="rounded-lg border px-3 py-1.5 text-xs font-semibold shrink-0" style="background:var(--surface-alt);border-color:var(--border);color:var(--accent)">
+          Compare All 18 Models →
+        </a>
+      </div>
+
+      <div id="match-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        {initialMatches.models.map((m) => (
+          <div class="rounded-xl border p-3.5 flex flex-col justify-between gap-2.5" style="background:var(--surface-alt);border-color:var(--border)">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-sm leading-snug" style="color:var(--ink)">{m.brand} {m.model}</div>
+                <span class="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold" style="background:var(--accent-soft);color:var(--accent)">
+                  {m.doe2019Pints} pt
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px]" style="color:var(--muted)">
+                <span>{m.litersPerDay} L/d</span>
+                <span>·</span>
+                <span>~{m.typicalWatts} W</span>
+                <span>·</span>
+                <span>Min {m.minTempF}°F</span>
+                <span>·</span>
+                <span>{m.hasBuiltInPump ? 'Built-in Pump' : 'Gravity/Tank'}</span>
+              </div>
+              <p class="leading-relaxed" style="color:var(--body)">{m.bestFor}.</p>
+              <p class="text-[11px] leading-relaxed" style="color:var(--muted)">
+                <strong style="color:var(--ink)">Trade-off:</strong> {m.honestTradeoff}
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t text-[11px]" style="border-color:var(--border)">
+              <span class="font-mono font-semibold" style="color:var(--ink)">{m.typicalPriceUsd}</span>
+              <a href="/chart/#models" class="font-semibold underline" style="color:var(--accent)">Full Specs →</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-[11px]" style="color:var(--muted)">
+        Editorial firewall: model matches are selected deterministically from manufacturer specification sheets and ENERGY STAR listings based on your calculated pint tier and temperature — no brand pays for placement. See <a href="/editorial-policy/" class="underline" style="color:var(--accent)">Editorial Policy</a>.
+      </p>
+    </div>
+
+    <MicroFeedbackBar />
+
+    <!-- Two Crisp Inline SVG Engineering Diagrams -->
+    <div class="grid grid-cols-1 gap-5 pt-2 embed-hide">
+      <DoeShiftDiagram />
+      <TempEfficiencyDiagram />
+    </div>
+
+    <!-- Quick Reference Snapshot Table (crawlable prose & table for SEO/GEO) -->
+    <div class="pt-2 space-y-2 embed-hide">
+      <h2 class="font-display text-lg font-bold" style="color:var(--ink)">Quick DOE 2019 Dehumidifier Size Summary</h2>
+      <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Floor Area</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Moderately Damp</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Very Damp</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Wet / Seepage</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono text-xs">
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">500 – 1,000 sq ft (46–93 m²)</td><td class="px-4 py-2">22 pt (10.4 L)</td><td class="px-4 py-2">25 pt (11.8 L)</td><td class="px-4 py-2">30–35 pt (14.2–16.6 L)</td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">1,001 – 2,000 sq ft (94–186 m²)</td><td class="px-4 py-2">25–30 pt (11.8–14.2 L)</td><td class="px-4 py-2">30–35 pt (14.2–16.6 L)</td><td class="px-4 py-2">35–45 pt (16.6–21.3 L)</td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">2,001 – 3,000 sq ft (187–279 m²)</td><td class="px-4 py-2">35–40 pt (16.6–18.9 L)</td><td class="px-4 py-2">40–45 pt (18.9–21.3 L)</td><td class="px-4 py-2">45–55 pt (21.3–26.0 L)</td></tr>
+            <tr><td class="px-4 py-2">3,001 – 4,500 sq ft (280–418 m²)</td><td class="px-4 py-2">45–50 pt (21.3–23.7 L)</td><td class="px-4 py-2">50–55 pt (23.7–26.0 L)</td><td class="px-4 py-2">55–70 pt (26.0–33.1 L)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Embeddable Widget Snippet for Bloggers & Home Inspectors -->
+    <div class="pt-1 embed-hide">
+      <EmbedWidgetSnippets
+        embedPath="/"
+        height={640}
+        label="Embed this DOE 2019 Dehumidifier Size Calculator on your site"
+      />
+    </div>
+  </section>
+
+  <!-- 9-Block Knit E-E-A-T Tool Landing Guide -->
+  <div class="embed-hide">
+    <ToolLandingGuide
+      toolName="PintCalc Dehumidifier Size Calculator"
+      lastTested="2026-12-22"
+      answerSummary="As of 2026, choose a 20–22 pint (DOE 2019) dehumidifier for damp rooms up to 1,000 sq ft, a 30–35 pint unit for 1,000–2,000 sq ft, and a 50-pint unit for wet basements from 2,000–4,000 sq ft. Multiply capacity by ceiling height over 8 ft and switch to a low-temp or desiccant model below 65°F (18.3°C)."
+      steps={[
+        { title: 'Pick New Sizing or Check Existing Unit', detail: 'Use Size a New Unit to get a fresh recommendation, or switch to Check My Existing Unit to test whether a dehumidifier you already own is undersized.' },
+        { title: 'Select US or Metric units and floor area', detail: 'Toggle between sq ft / US pints / °F and m² / L/day / °C. Measure the connected open floor area where air circulates freely.' },
+        { title: 'Choose moisture severity and room temperature', detail: 'Pick Very Damp for musty basements or Wet for visible condensation. Enter your coolest seasonal temperature so PintCalc checks the 65°F and 50°F frost cutoffs.' },
+        { title: 'Inspect bucket interval, power cost, or export PNG', detail: 'If a standard 1.5-gallon bucket fills in under 8 hours, prioritize a continuous drain or built-in pump. Share the live URL or save a 1200×630 PNG spec card for shopping.' },
+      ]}
+      workedExample={{
+        scenario: 'Finished basement measuring 1,800 sq ft with 8 ft ceilings, persistent musty odor (Very Damp), typical summer-to-autumn basement temperature of 60°F, and local electricity at $0.16/kWh.',
+        inputs: [
+          { label: 'Floor Area', value: '1,800 sq ft (167.2 m²)' },
+          { label: 'Moisture Condition', value: 'Very Damp' },
+          { label: 'Ceiling Height', value: '8 ft (standard)' },
+          { label: 'Ambient Temperature', value: '60°F (15.6°C)' },
+        ],
+        outputs: [
+          { label: 'Base DOE 2019 Capacity', value: '35 Pints/Day' },
+          { label: 'Low-Temp Adjustment (+15%)', value: '40.3 → 50-Pint Tier' },
+          { label: 'Metric / Pre-2019 Equiv.', value: '23.7 L/day (~71 Pre-2019 pt)' },
+          { label: '1.5-Gal Tank Fill / Cost', value: '~5.8 hrs (Pump) · ~$35.50/mo' },
+        ],
+        note: 'Why 50 pints instead of 35 pints? At 60°F, a 35-pint compressor runs frequent defrost cycles and loses real extraction headroom; stepping up to a 50-pint ENERGY STAR unit with auto-defrost keeps RH steady at 45–50% with shorter runtime.',
+      }}
+      methodology={{
+        summary: 'PintCalc maps floor area and moisture severity against the U.S. Department of Energy (DOE) 2019 Appendix X1 portable dehumidifier test standard (65°F, 60% RH) and ENERGY STAR sizing brackets, then applies linear volume scaling above 8 ft ceilings, a 15% low-temperature compressor derating buffer between 50°F and 64°F, tank-fill interval math (1.5 gal = 12 US liquid pints), and Integrated Energy Factor (IEF = 1.85 L/kWh for ≤50 pt) power estimates.',
+        formula: 'Required_Pints_DOE2019 = BaseTable(Area_sqFt, Dampness) × max(1, Ceiling_ft / 8) × TempFactor(Temp_F)\nLiters_Per_Day = Recommended_Pints × 0.473176\nTank_Fill_Hours_15Gal = 12 / (Recommended_Pints / 24)',
+        sources: [
+          { label: 'U.S. DOE 10 CFR Part 430 Subpart B Appendix X1 (Dehumidifier Test Procedure)', url: 'https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-B/appendix-Appendix%20X1%20to%20Subpart%20B%20of%20Part%20430' },
+          { label: 'ENERGY STAR Portable Dehumidifier Specification & Sizing Guidance', url: 'https://www.energystar.gov/products/dehumidifiers' },
+        ],
+      }}
+      limitations={[
+        'Rooms colder than 50°F (10°C), unheated winter garages, and cold boats freeze standard refrigerant coils. Use a desiccant dehumidifier instead of sizing a larger compressor.',
+        'Unsealed dirt-floor crawlspaces draw continuous ground vapor; portable bucket dehumidifiers will run nonstop unless you install a 6–20 mil vapor barrier and a dedicated crawlspace unit.',
+        'Active water intrusion (leaking foundation cracks, standing floodwater, or broken plumbing) requires structural waterproofing or commercial restoration air movers, not residential sizing tables.',
+        'Closed bedrooms behind shut doors cannot be dehumidified effectively by a single hallway unit; treat closed rooms separately or keep doors open for airflow.',
+      ]}
+      concept={{
+        heading: 'Two real-world buying traps: the DOE 2019 shift and the 35-pint value gap',
+        paragraphs: [
+          'In June 2019, the U.S. Department of Energy lowered the federal test chamber from 80°F / 60% RH down to a realistic 65°F / 60% RH basement temperature. Because cooler air holds less absolute moisture, a modern 50-pint DOE 2019 dehumidifier removes the same daily water (~23.7 L/day) as a legacy 70-pint box. Watch out for budget marketplace listings claiming "4,500 sq ft coverage" or "80 pints" by quoting 95°F / 90% RH saturation numbers instead of DOE 2019 ratings.',
+          'Second, for most basements over 1,000 sq ft, the 35-pint tier is frequently poor value compared to a 50-pint unit. Retail prices typically sit only $30 to $50 apart, yet the 50-pint hardware delivers 43% more extraction headroom, handles rainy weeks without running 24/7, and shuts off automatically via its built-in humidistat once your room reaches 45–50% RH.',
+        ],
+      }}
+      behindTheScenes="Every formula on PintCalc is checked before deployment against a 14-case automated verification suite covering DOE 2019 brackets, ceiling multipliers, <65°F and <50°F thresholds, reverse-sizing checks, electricity cost math, and AHAM CADR airflow."
+      faqs={[
+        {
+          question: 'What size dehumidifier do I need for a 1,500 sq ft basement?',
+          answer: 'Under the DOE 2019 standard, a 1,500 sq ft moderately damp basement needs at least a 25-pint unit (11.8 L/day), a very damp musty basement needs a 30-pint unit (14.2 L/day), and a wet or cool (<65°F) basement should step up to a 35–50 pint unit (16.6–23.7 L/day) with auto-defrost.',
+        },
+        {
+          question: 'Is a 50-pint dehumidifier too big for a 1,000 sq ft basement?',
+          answer: 'No. Because modern dehumidifiers shut off automatically via a built-in humidistat once target RH (typically 45–50%) is reached, sizing up from 30 to 50 pints removes moisture faster, handles heavy summer storms, and reduces compressor cycling wear. The only trade-offs are slightly higher purchase price and louder airflow on high fan speed.',
+        },
+        {
+          question: 'How many liters per day is a 30-pint or 50-pint US dehumidifier?',
+          answer: 'Using the exact U.S. liquid pint conversion (1 pint = 0.473176 liters), a 30-pint/day DOE 2019 unit extracts 14.2 liters/day, a 35-pint unit extracts 16.6 liters/day, and a 50-pint unit extracts 23.7 liters/day at 65°F and 60% RH.',
+        },
+        {
+          question: 'Why does my dehumidifier stop collecting water in a cool basement?',
+          answer: 'Below 65°F (18.3°C), evaporator coils drop near freezing and accumulate frost, triggering defrost pauses that cut water extraction by 15–50%. Below 50°F (10°C), refrigerant units stall almost completely and a desiccant dehumidifier is the right hardware.',
+        },
+      ]}
+    />
+
+    <TopicClusterLinks
+      heading="Related indoor air tools & engineering guides"
+      relatedTools={[
+        { title: 'DOE 2019 Size Chart & 18-Model Spec Table (CSV/JSON)', href: '/chart/', desc: 'Complete room-size matrix, pre-2019 mapping, and 18 verified dehumidifier model specs.' },
+        { title: 'Dehumidifier Electricity Cost Calculator', href: '/dehumidifier-electricity-cost/', desc: 'Estimate exact daily kWh, monthly bill, and 6-month summer season cost by wattage.' },
+        { title: 'DOE 2019 ↔ Pre-2019 ↔ Liters Pint Converter', href: '/doe-2019-pint-converter/', desc: 'Convert older 70-pint/50-pint labels or EU liters/day directly to DOE 2019 ratings.' },
+        { title: 'CADR Air Purifier Room Size Calculator', href: '/cadr-air-purifier/', desc: 'Calculate required CFM and m³/h airflow using the AHAM 2/3 rule and custom ACH.' },
+      ]}
+      relatedGuides={[
+        { title: 'Basement Dehumidifiers Below 65°F: Frost & Desiccant Guide', href: '/guides/basement-dehumidifier-low-temp/', desc: 'When compressor coils freeze, how low-temp units differ, and gravity vs. pump drains.' },
+        { title: 'Crawl Space Dehumidifier Size Guide (2026)', href: '/guides/dehumidifier-size-for-crawl-space/', desc: 'Encapsulated vs. vented sizing tables, horizontal clearance limits, and worked examples.' },
+        { title: 'CADR vs. ACH: Air Purifier Room Size Guide', href: '/guides/cadr-vs-ach-air-purifier-sizing/', desc: 'Exact CFM/m³h formula for 10 ft ceilings, wildfire smoke, and quiet bedroom sizing.' },
+        { title: 'All PintCalc Engineering Guides', href: '/guides/', desc: 'Browse indoor humidity, air quality, and sizing checklists.' },
+      ]}
+    />
+  </div>
+
+  <!-- Mobile Sticky Live Result Bar (fixes mobile fold so live output is always visible on 390x844) -->
+  <div
+    id="pc-mobile-bar"
+    class="md:hidden embed-hide fixed bottom-0 inset-x-0 z-40 border-t px-4 py-2.5 shadow-lg backdrop-blur"
+    style="background:color-mix(in srgb, var(--surface) 95%, transparent);border-color:var(--border)"
+  >
+    <div class="mx-auto max-w-lg flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-baseline gap-1.5">
+          <span id="mob-out-main" class="font-display text-lg font-extrabold tabular-nums" style="color:var(--ink)">30 Pints/Day</span>
+          <span id="mob-out-sub" class="font-mono text-xs tabular-nums" style="color:var(--accent)">14.2 L/d</span>
+        </div>
+        <div id="mob-out-meta" class="text-[11px] truncate" style="color:var(--muted)">$21.20/mo · Normal ≥65°F</div>
+      </div>
+      <a
+        href="#pc-result-panel"
+        class="ui-btn-primary shrink-0 px-3 py-1.5 text-xs font-semibold"
+      >
+        Details ↓
+      </a>
+    </div>
+  </div>
+
+  <script>
+    import {
+      calculateDehumidifierSize,
+      evaluateExistingUnit,
+      type DampnessLevel,
+      type DehumidifierResult,
+    } from '../lib/sizing-engine';
+    import { matchModelsForResult } from '../lib/models-data';
+    import { safeCopyText } from '../lib/checkout-client';
+
+    let unitMode: 'us' | 'metric' = 'us';
+    let calcMode: 'size' | 'check' = 'size';
+    let dampness: DampnessLevel = 'very_damp';
+
+    const areaInput = document.getElementById('pc-area') as HTMLInputElement | null;
+    const areaRange = document.getElementById('pc-area-range') as HTMLInputElement | null;
+    const ceilInput = document.getElementById('pc-ceiling') as HTMLInputElement | null;
+    const tempInput = document.getElementById('pc-temp') as HTMLInputElement | null;
+    const rateInput = document.getElementById('pc-rate') as HTMLInputElement | null;
+    const existingInput = document.getElementById('pc-existing-pints') as HTMLInputElement | null;
+    const existingRow = document.getElementById('pc-existing-row');
+    const existingBox = document.getElementById('out-existing-box');
+
+    const btnUs = document.getElementById('unit-us');
+    const btnMetric = document.getElementById('unit-metric');
+    const btnModeSize = document.getElementById('mode-size');
+    const btnModeCheck = document.getElementById('mode-check');
+    const copyBtn = document.getElementById('btn-copy-spec');
+    const shareLinkBtn = document.getElementById('btn-copy-link');
+    const pngBtn = document.getElementById('btn-dl-png');
+
+    let latestSummary = '';
+    let latestResult: DehumidifierResult | null = null;
+    let isBootstrapping = true;
+
+    function escHtml(s: string): string {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function setCalcMode(next: 'size' | 'check') {
+      calcMode = next;
+      if (btnModeSize && btnModeCheck) {
+        btnModeSize.style.background = next === 'size' ? 'var(--surface)' : 'transparent';
+        btnModeSize.style.color = next === 'size' ? 'var(--ink)' : 'var(--muted)';
+        btnModeSize.setAttribute('aria-selected', next === 'size' ? 'true' : 'false');
+        btnModeCheck.style.background = next === 'check' ? 'var(--surface)' : 'transparent';
+        btnModeCheck.style.color = next === 'check' ? 'var(--ink)' : 'var(--muted)';
+        btnModeCheck.setAttribute('aria-selected', next === 'check' ? 'true' : 'false');
+      }
+      existingRow?.classList.toggle('hidden', next !== 'check');
+      existingBox?.classList.toggle('hidden', next !== 'check');
+      recompute();
+    }
+
+    function setActiveDamp(val: DampnessLevel) {
+      dampness = val;
+      document.querySelectorAll<HTMLButtonElement>('#pc-damp-group [data-damp]').forEach((btn) => {
+        const isOn = btn.dataset.damp === val;
+        btn.style.background = isOn ? 'var(--accent-soft)' : 'var(--surface-alt)';
+        btn.style.borderColor = isOn ? 'var(--accent)' : 'var(--border)';
+        const titleEl = btn.querySelector('div');
+        if (titleEl) (titleEl as HTMLElement).style.color = isOn ? 'var(--accent)' : 'var(--ink)';
+      });
+      recompute();
+    }
+
+    function setUnitMode(next: 'us' | 'metric', skipConvert = false) {
+      if (next === unitMode || !areaInput || !ceilInput || !tempInput || !areaRange) return;
+      const curArea = Number(areaInput.value) || 1000;
+      const curCeil = Number(ceilInput.value) || 8;
+      const curTemp = Number(tempInput.value) || 68;
+
+      if (next === 'metric') {
+        const m2 = skipConvert ? curArea : Math.max(5, Math.round(curArea * 0.092903));
+        const mCeil = skipConvert ? curCeil : Math.round(curCeil * 0.3048 * 10) / 10;
+        const cTemp = skipConvert ? curTemp : Math.round((((curTemp - 32) * 5) / 9) * 10) / 10;
+        areaInput.min = '5'; areaInput.max = '1000'; areaInput.step = '5'; areaInput.value = String(m2);
+        areaRange.min = '10'; areaRange.max = '420'; areaRange.step = '5'; areaRange.value = String(Math.min(420, m2));
+        ceilInput.min = '2'; ceilInput.max = '7.5'; ceilInput.step = '0.1'; ceilInput.value = String(mCeil);
+        tempInput.min = '2'; tempInput.max = '40'; tempInput.step = '0.5'; tempInput.value = String(cTemp);
+      } else {
+        const sqFt = skipConvert ? curArea : Math.max(50, Math.round(curArea / 0.092903));
+        const ftCeil = skipConvert ? curCeil : Math.round((curCeil / 0.3048) * 2) / 2;
+        const fTemp = skipConvert ? curTemp : Math.round((curTemp * 9) / 5 + 32);
+        areaInput.min = '50'; areaInput.max = '10000'; areaInput.step = '10'; areaInput.value = String(sqFt);
+        areaRange.min = '100'; areaRange.max = '4500'; areaRange.step = '50'; areaRange.value = String(Math.min(4500, sqFt));
+        ceilInput.min = '6'; ceilInput.max = '24'; ceilInput.step = '0.5'; ceilInput.value = String(ftCeil);
+        tempInput.min = '35'; tempInput.max = '105'; tempInput.step = '1'; tempInput.value = String(fTemp);
+      }
+      unitMode = next;
+      const setTxt = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('lbl-area-unit', next === 'us' ? 'sq ft' : 'm²');
+      setTxt('lbl-ceil-unit', next === 'us' ? 'ft' : 'm');
+      setTxt('lbl-temp-unit', next === 'us' ? '°F' : '°C');
+      setTxt('lbl-range-min', next === 'us' ? '100 sq ft' : '10 m²');
+      setTxt('lbl-range-mid', next === 'us' ? '2,250 sq ft' : '210 m²');
+      setTxt('lbl-range-max', next === 'us' ? '4,500+ sq ft' : '420+ m²');
+
+      if (btnUs && btnMetric) {
+        btnUs.style.background = next === 'us' ? 'var(--surface)' : 'transparent';
+        btnUs.style.color = next === 'us' ? 'var(--ink)' : 'var(--muted)';
+        btnMetric.style.background = next === 'metric' ? 'var(--surface)' : 'transparent';
+        btnMetric.style.color = next === 'metric' ? 'var(--ink)' : 'var(--muted)';
+      }
+      recompute();
+    }
+
+    function syncUrlParams() {
+      if (isBootstrapping || !areaInput || !ceilInput || !tempInput || !rateInput) return;
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('area', areaInput.value);
+        u.searchParams.set('damp', dampness);
+        u.searchParams.set('ceil', ceilInput.value);
+        u.searchParams.set('temp', tempInput.value);
+        u.searchParams.set('rate', rateInput.value);
+        u.searchParams.set('unit', unitMode);
+        if (calcMode === 'check' && existingInput) {
+          u.searchParams.set('mode', 'check');
+          u.searchParams.set('own', existingInput.value);
+        } else {
+          u.searchParams.delete('mode');
+          u.searchParams.delete('own');
+        }
+        window.history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString() + u.hash);
+      } catch {}
+    }
+
+    function renderMatchedModels(res: DehumidifierResult) {
+      const m = matchModelsForResult(res.recommendedDoe2019Pints, res.frostStatus, res.pumpRecommended);
+      const headEl = document.getElementById('match-heading');
+      const reasonEl = document.getElementById('match-reason');
+      const cardsEl = document.getElementById('match-cards');
+      if (headEl) headEl.textContent = m.tierHeading;
+      if (reasonEl) reasonEl.textContent = m.tierReason;
+      if (!cardsEl) return;
+      cardsEl.innerHTML = m.models
+        .map(
+          (item) => `
+        <div class="rounded-xl border p-3.5 flex flex-col justify-between gap-2.5" style="background:var(--surface-alt);border-color:var(--border)">
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-bold text-sm leading-snug" style="color:var(--ink)">${escHtml(item.brand)} ${escHtml(item.model)}</div>
+              <span class="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold" style="background:var(--accent-soft);color:var(--accent)">${item.doe2019Pints} pt</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px]" style="color:var(--muted)">
+              <span>${item.litersPerDay} L/d</span><span>·</span>
+              <span>~${item.typicalWatts} W</span><span>·</span>
+              <span>Min ${item.minTempF}°F</span><span>·</span>
+              <span>${item.hasBuiltInPump ? 'Built-in Pump' : item.technology === 'Desiccant' ? 'Silica Rotor' : 'Gravity/Tank'}</span>
+            </div>
+            <p class="leading-relaxed" style="color:var(--body)">${escHtml(item.bestFor)}.</p>
+            <p class="text-[11px] leading-relaxed" style="color:var(--muted)"><strong style="color:var(--ink)">Trade-off:</strong> ${escHtml(item.honestTradeoff)}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t text-[11px]" style="border-color:var(--border)">
+            <span class="font-mono font-semibold" style="color:var(--ink)">${escHtml(item.typicalPriceUsd)}</span>
+            <a href="/chart/#models" class="font-semibold underline" style="color:var(--accent)">Full Specs →</a>
+          </div>
+        </div>`
+        )
+        .join('');
+    }
+
+    function recompute() {
+      if (!areaInput || !ceilInput || !tempInput || !rateInput) return;
+      const rawArea = Number(areaInput.value) || (unitMode === 'us' ? 1200 : 110);
+      const rawCeil = Number(ceilInput.value) || (unitMode === 'us' ? 8 : 2.4);
+      const rawTemp = Number(tempInput.value) || (unitMode === 'us' ? 68 : 20);
+      const rate = Number(rateInput.value) || 0.16;
+
+      const areaSqFt = unitMode === 'us' ? rawArea : rawArea / 0.092903;
+      const ceilingFt = unitMode === 'us' ? rawCeil : rawCeil / 0.3048;
+      const ambientTempF = unitMode === 'us' ? rawTemp : (rawTemp * 9) / 5 + 32;
+
+      const res = calculateDehumidifierSize({
+        areaSqFt,
+        ceilingFt,
+        dampness,
+        ambientTempF,
+        electricityRateUsd: rate,
+      });
+      latestResult = res;
+
+      const setTxt = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      if (unitMode === 'us') {
+        setTxt('out-doe-pints', String(res.recommendedDoe2019Pints));
+        setTxt('out-primary-unit', 'Pints / Day (DOE 2019)');
+        setTxt('out-liters', `${res.litersPerDay} L/day`);
+        setTxt('mob-out-main', `${res.recommendedDoe2019Pints} Pints/Day`);
+        setTxt('mob-out-sub', `${res.litersPerDay} L/d`);
+      } else {
+        setTxt('out-doe-pints', String(res.litersPerDay));
+        setTxt('out-primary-unit', 'Liters / Day');
+        setTxt('out-liters', `${res.recommendedDoe2019Pints} US pt/day`);
+        setTxt('mob-out-main', `${res.litersPerDay} L/day`);
+        setTxt('mob-out-sub', `${res.recommendedDoe2019Pints} pt`);
+      }
+      setTxt('out-unit-class', res.unitClass);
+      setTxt('out-legacy', `~${res.legacyPre2019Pints} Pints`);
+      setTxt('out-cost', `${res.estimatedWatts} W · $${res.monthlyCostUsd.toFixed(2)}/mo`);
+      setTxt('out-bucket', `~${res.tankFillHours15Gal} hrs${res.pumpRecommended ? ' (Pump)' : ''}`);
+
+      const mobFrost =
+        res.frostStatus === 'desiccant_required'
+          ? 'Frost <50°F: Desiccant'
+          : res.frostStatus === 'low_temp_caution'
+          ? 'Low-Temp Auto-Defrost'
+          : 'Normal ≥65°F';
+      setTxt('mob-out-meta', `$${res.monthlyCostUsd.toFixed(2)}/mo · Bucket ~${res.tankFillHours15Gal}h · ${mobFrost}`);
+
+      const frostBox = document.getElementById('out-frost-box');
+      const frostTitle = document.getElementById('out-frost-title');
+      const frostNote = document.getElementById('out-frost-note');
+      if (frostBox && frostTitle && frostNote) {
+        frostNote.textContent = res.frostNote;
+        if (res.frostStatus === 'normal') {
+          frostBox.style.background = 'var(--surface)';
+          frostBox.style.borderColor = 'var(--border)';
+          frostTitle.style.color = 'var(--ink)';
+          frostTitle.textContent = `Operating temp check: Normal (${Math.round(res.ambientTempF)}°F / ${res.ambientTempC}°C)`;
+        } else if (res.frostStatus === 'low_temp_caution') {
+          frostBox.style.background = 'var(--warn-bg)';
+          frostBox.style.borderColor = 'var(--warn-border)';
+          frostTitle.style.color = 'var(--warn-ink)';
+          frostTitle.textContent = `Low-temp caution (${Math.round(res.ambientTempF)}°F / ${res.ambientTempC}°C): Auto-defrost required`;
+        } else {
+          frostBox.style.background = 'var(--warn-bg)';
+          frostBox.style.borderColor = 'var(--warn-border)';
+          frostTitle.style.color = 'var(--warn-ink)';
+          frostTitle.textContent = `Frost alert (<50°F): Desiccant dehumidifier recommended`;
+        }
+      }
+
+      if (calcMode === 'check' && existingInput && existingBox) {
+        const ev = evaluateExistingUnit(Number(existingInput.value) || 22, {
+          areaSqFt,
+          ceilingFt,
+          dampness,
+          ambientTempF,
+          electricityRateUsd: rate,
+        });
+        const tEl = document.getElementById('out-existing-title');
+        const dEl = document.getElementById('out-existing-detail');
+        if (tEl) tEl.textContent = ev.verdictTitle;
+        if (dEl) dEl.textContent = ev.verdictDetail;
+        const isWarn = ev.status === 'undersized' || ev.status === 'wrong_tech_frost' || ev.status === 'marginal';
+        existingBox.style.background = isWarn ? 'var(--warn-bg)' : 'var(--accent-soft)';
+        existingBox.style.borderColor = isWarn ? 'var(--warn-border)' : 'var(--accent)';
+        if (tEl) tEl.style.color = isWarn ? 'var(--warn-ink)' : 'var(--accent)';
+      }
+
+      renderMatchedModels(res);
+      latestSummary = `PintCalc Spec — Area: ${Math.round(res.areaSqFt)} sq ft (${res.areaSqM} m²), Ceiling: ${res.ceilingFt.toFixed(1)} ft, Condition: ${res.dampness.replace('_', ' ')}, Temp: ${Math.round(res.ambientTempF)}°F (${res.ambientTempC}°C) => Recommended: ${res.recommendedDoe2019Pints} Pints/Day DOE 2019 (${res.litersPerDay} L/day, ~${res.legacyPre2019Pints} pre-2019 pt), Bucket fills ~${res.tankFillHours15Gal} hrs, Est. ${res.estimatedWatts}W ($${res.monthlyCostUsd.toFixed(2)}/mo at $${rate}/kWh).`;
+      syncUrlParams();
+    }
+
+    function downloadSpecCardPng() {
+      if (!latestResult) return;
+      const r = latestResult;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 630;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Clean slate background + cyan top bar
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = '#06B6D4';
+      ctx.fillRect(0, 0, 1200, 10);
+
+      // Brand header
+      ctx.fillStyle = '#0E7490';
+      ctx.fillRect(60, 52, 48, 48);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('PC', 72, 83);
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('PintCalc · DOE 2019 Dehumidifier Spec Card', 124, 84);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '16px monospace';
+      ctx.fillText('pintcalc.com', 990, 82);
+
+      // Main headline metric
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('RECOMMENDED CAPACITY (DOE 2019 · 65°F / 60% RH)', 60, 165);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 84px sans-serif';
+      ctx.fillText(`${r.recommendedDoe2019Pints} Pints / Day`, 60, 255);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '26px sans-serif';
+      ctx.fillText(`${r.litersPerDay} Liters/Day  ·  ~${r.legacyPre2019Pints} Pre-2019 Pints  ·  ${r.unitClass}`, 60, 305);
+
+      // 4 Spec Tiles
+      const tiles = [
+        ['ROOM INPUTS', `${Math.round(r.areaSqFt)} sq ft (${r.areaSqM} m²)`, `${r.ceilingFt.toFixed(1)} ft ceiling · ${r.dampness.replace('_', ' ')}`],
+        ['AMBIENT TEMP', `${Math.round(r.ambientTempF)}°F (${r.ambientTempC}°C)`, r.frostStatus === 'desiccant_required' ? 'Frost <50°F: Desiccant' : r.frostStatus === 'low_temp_caution' ? 'Auto-Defrost Required' : 'Normal Compressor Range'],
+        ['EST. ELECTRICITY', `${r.estimatedWatts} W · $${r.monthlyCostUsd.toFixed(2)}/mo`, `${r.dailyKwh} kWh/day (12h/day avg)`],
+        ['1.5-GAL TANK FILL', `Every ~${r.tankFillHours15Gal} hrs`, r.pumpRecommended ? 'Built-in pump or hose advised' : 'Standard tank or gravity hose'],
+      ];
+      tiles.forEach((t, idx) => {
+        const x = 60 + idx * 276;
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(x, 355, 256, 170);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, 355, 256, 170);
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText(t[0], x + 18, 392);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 21px sans-serif';
+        ctx.fillText(t[1], x + 18, 434);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '14px sans-serif';
+        ctx.fillText(t[2], x + 18, 472);
+      });
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '15px monospace';
+      ctx.fillText('Generated locally in browser via https://pintcalc.com/ — Aligned to U.S. DOE 10 CFR Part 430 & ENERGY STAR IEF', 60, 582);
+
+      const a = document.createElement('a');
+      a.download = `pintcalc-${r.recommendedDoe2019Pints}pt-spec.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    // Restore from URL query params if present
+    (function restoreFromQuery() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const qUnit = sp.get('unit');
+        if (qUnit === 'metric') setUnitMode('metric', true);
+        if (areaInput && sp.get('area')) {
+          areaInput.value = sp.get('area')!;
+          if (areaRange) areaRange.value = String(Math.min(Number(areaRange.max), Number(areaInput.value) || 0));
+        }
+        if (ceilInput && sp.get('ceil')) ceilInput.value = sp.get('ceil')!;
+        if (tempInput && sp.get('temp')) tempInput.value = sp.get('temp')!;
+        if (rateInput && sp.get('rate')) rateInput.value = sp.get('rate')!;
+        const qDamp = sp.get('damp') as DampnessLevel | null;
+        if (qDamp && ['moderately_damp', 'very_damp', 'wet', 'extremely_wet'].includes(qDamp)) {
+          setActiveDamp(qDamp);
+        }
+        if (existingInput && sp.get('own')) existingInput.value = sp.get('own')!;
+        if (sp.get('mode') === 'check') setCalcMode('check');
+      } catch {}
+      isBootstrapping = false;
+      recompute();
+    })();
+
+    areaRange?.addEventListener('input', () => {
+      if (areaInput && areaRange) areaInput.value = areaRange.value;
+      recompute();
+    });
+    areaInput?.addEventListener('input', () => {
+      if (areaInput && areaRange) areaRange.value = String(Math.min(Number(areaRange.max), Number(areaInput.value) || 0));
+      recompute();
+    });
+    ceilInput?.addEventListener('input', recompute);
+    tempInput?.addEventListener('input', recompute);
+    rateInput?.addEventListener('input', recompute);
+    existingInput?.addEventListener('input', recompute);
+
+    btnUs?.addEventListener('click', () => setUnitMode('us'));
+    btnMetric?.addEventListener('click', () => setUnitMode('metric'));
+    btnModeSize?.addEventListener('click', () => setCalcMode('size'));
+    btnModeCheck?.addEventListener('click', () => setCalcMode('check'));
+
+    document.querySelectorAll<HTMLButtonElement>('#pc-damp-group [data-damp]').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveDamp(btn.dataset.damp as DampnessLevel));
+    });
+
+    const PRESETS: Record<string, { area: number; ceil: number; temp: number; damp: DampnessLevel }> = {
+      bedroom: { area: 350, ceil: 8, temp: 70, damp: 'moderately_damp' },
+      living: { area: 1200, ceil: 9, temp: 70, damp: 'very_damp' },
+      basement: { area: 1800, ceil: 8, temp: 58, damp: 'very_damp' },
+      crawlspace: { area: 1500, ceil: 6, temp: 52, damp: 'wet' },
+      coldgarage: { area: 600, ceil: 9, temp: 45, damp: 'very_damp' },
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset || ''];
+        if (!p || !areaInput || !areaRange || !ceilInput || !tempInput) return;
+        if (unitMode !== 'us') setUnitMode('us');
+        areaInput.value = String(p.area);
+        areaRange.value = String(p.area);
+        ceilInput.value = String(p.ceil);
+        tempInput.value = String(p.temp);
+        setActiveDamp(p.damp);
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const ok = await safeCopyText(latestSummary);
+      if (ok && copyBtn) {
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = '✓ Copied';
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      }
+    });
+
+    shareLinkBtn?.addEventListener('click', async () => {
+      syncUrlParams();
+      const ok = await safeCopyText(window.location.href);
+      if (ok && shareLinkBtn) {
+        const prev = shareLinkBtn.textContent;
+        shareLinkBtn.textContent = '✓ Link Copied';
+        setTimeout(() => { shareLinkBtn.textContent = prev; }, 1600);
+      }
+    });
+
+    pngBtn?.addEventListener('click', downloadSpecCardPng);
+  </script>
+</BaseLayout>

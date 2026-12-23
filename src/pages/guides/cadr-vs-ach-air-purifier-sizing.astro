@@ -1,0 +1,166 @@
+---
+import GuideArticleLayout from '../../layouts/GuideArticleLayout.astro';
+---
+
+<GuideArticleLayout
+  title="CADR vs. ACH: Air Purifier Room Size Guide"
+  description="Exact CADR to ACH formula, why the AHAM 2/3 rule under-sizes 10 ft ceilings and quiet sleep mode, and real room sizing examples in CFM and m³/h."
+  eyebrow="Air Filtration Engineering Guide"
+  answerFirst="CADR (Clean Air Delivery Rate, in CFM or m³/h) measures how much filtered air a purifier delivers per minute, while ACH (Air Changes per Hour) measures how many times the entire room volume passes through the filter each hour. Use the exact formula CADR (CFM) = (Area_sqFt × Ceiling_ft × ACH) / 60—and size 1.5× higher if you plan to run the unit quietly on medium or sleep speed."
+  datePublished="2026-12-23"
+  dateModified="2026-12-23"
+  pillar={{ title: 'CADR Air Purifier Room Size Calculator', href: '/cadr-air-purifier/' }}
+  relatedTools={[
+    { title: 'CADR Air Purifier Room Size Calculator', href: '/cadr-air-purifier/', desc: 'Calculate exact CFM and m³/h CADR for 4.0 to 6.0 ACH and custom ceiling heights.' },
+    { title: 'Dehumidifier Size Calculator (DOE 2019)', href: '/', desc: 'Control basement humidity first—HEPA filters trap mold spores but never dry damp air.' },
+    { title: 'DOE 2019 Size Chart & 18-Model Spec Table', href: '/chart/#models', desc: 'Compare residential dehumidifiers if high RH (>60%) is causing musty indoor air.' },
+  ]}
+  relatedGuides={[
+    { title: 'Basement Dehumidifier Below 65°F: Frost & Sizing', href: '/guides/basement-dehumidifier-low-temp/', desc: 'Stop basement condensation and mold spore growth at the moisture source.' },
+    { title: 'Crawl Space Dehumidifier Size Guide (2026)', href: '/guides/dehumidifier-size-for-crawl-space/', desc: 'Prevent damp crawl space air from rising into bedrooms via the stack effect.' },
+  ]}
+>
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">The exact CADR ↔ ACH formula (and where the 2/3 rule breaks)</h2>
+    <p>
+      Under the ANSI/AHAM AC-1 verification standard, every certified air purifier lists three CADR scores—<strong style="color:var(--ink)">Smoke</strong> (0.09–1.0 µm fine particles), <strong style="color:var(--ink)">Dust</strong> (0.5–3 µm), and <strong style="color:var(--ink)">Pollen</strong> (5–11 µm). Because Smoke CADR represents the hardest-to-capture sub-micron particles, engineers size rooms using the <strong style="color:var(--ink)">Smoke CADR</strong> value.
+    </p>
+    <pre class="overflow-x-auto rounded-xl border p-4 font-mono text-xs leading-relaxed" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)"><code>Required_CADR (CFM)  = (Room_Area_sqFt × Ceiling_Height_ft × Target_ACH) / 60
+Required_CADR (m³/h) = Required_CADR (CFM) × 1.69901</code></pre>
+    <p>
+      The popular <strong style="color:var(--ink)">AHAM 2/3 rule</strong> (<code>Min CADR ≈ Area × 0.64</code>, often rounded to <code>Area × 2/3</code>) is simply a shortcut that plugs in an <strong style="color:var(--ink)">8-foot ceiling</strong> and <strong style="color:var(--ink)">4.8 ACH</strong> (<code>8 × 4.8 / 60 = 0.64</code>). The moment your living room has 10-foot ceilings—or you need 5.0–6.0 ACH during wildfire smoke events—the 2/3 shortcut under-sizes your purifier by 25% to 45%. Plug your real ceiling height into our{' '}
+      <a href="/cadr-air-purifier/" class="font-semibold underline" style="color:var(--accent)">CADR Room Size Calculator</a> to see the exact gap.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Target ACH benchmarks by real-world use case</h2>
+    <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead>
+          <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Goal / Air Issue</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Target ACH</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">CFM per 300 sq ft (8 ft)</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">CFM per 300 sq ft (10 ft)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Light household dust</td>
+            <td class="px-4 py-2.5 font-mono">4.0 ACH</td>
+            <td class="px-4 py-2.5 font-mono">160 CFM (272 m³/h)</td>
+            <td class="px-4 py-2.5 font-mono">200 CFM (340 m³/h)</td>
+          </tr>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Allergies, pet dander, AHAM baseline</td>
+            <td class="px-4 py-2.5 font-mono">4.8 ACH</td>
+            <td class="px-4 py-2.5 font-mono">192 CFM (326 m³/h)</td>
+            <td class="px-4 py-2.5 font-mono">240 CFM (408 m³/h)</td>
+          </tr>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Asthma / CDC clean-air target</td>
+            <td class="px-4 py-2.5 font-mono">5.0 ACH</td>
+            <td class="px-4 py-2.5 font-mono">200 CFM (340 m³/h)</td>
+            <td class="px-4 py-2.5 font-mono">250 CFM (425 m³/h)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Wildfire PM2.5 smoke / damp mold spores</td>
+            <td class="px-4 py-2.5 font-mono">6.0 ACH</td>
+            <td class="px-4 py-2.5 font-mono">240 CFM (408 m³/h)</td>
+            <td class="px-4 py-2.5 font-mono">300 CFM (510 m³/h)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">The quiet-mode trap: why max CADR is rarely what you live with</h2>
+    <p>
+      Manufacturers test CADR exclusively on <strong style="color:var(--ink)">maximum turbo fan speed</strong>, which commonly measures 52 to 62 dBA—roughly as loud as a running vacuum or loud office conversation. Almost nobody sleeps next to a 55 dBA fan.
+    </p>
+    <p>
+      When you drop a typical HEPA purifier from Turbo down to Medium or Sleep speed (30–40 dBA), actual CADR falls by <strong style="color:var(--ink)">40% to 65%</strong>. Buying an "oversized" unit rated for 300–350 CFM in a 200 sq ft bedroom lets you run it continuously on Medium-Low at whisper-quiet noise levels while still hitting a true 4.8 ACH.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Three worked room-sizing examples</h2>
+    <div class="grid gap-3.5 sm:grid-cols-3">
+      <div class="rounded-xl border p-4 space-y-1.5" style="background:var(--surface);border-color:var(--border)">
+        <p class="font-mono text-[11px] font-semibold uppercase" style="color:var(--accent)">Case 1 · Quiet Bedroom (180 sq ft)</p>
+        <p class="text-xs font-semibold" style="color:var(--ink)">8 ft ceiling, 4.8 ACH allergy target</p>
+        <p class="text-xs">Formula: <code>(180 × 8 × 4.8) / 60 = 115 CFM</code> (196 m³/h). To hit 115 CFM quietly at night without Turbo noise, buy a purifier rated <strong style="color:var(--ink)">180–230 CFM max</strong> and run it on Medium.</p>
+      </div>
+      <div class="rounded-xl border p-4 space-y-1.5" style="background:var(--surface);border-color:var(--border)">
+        <p class="font-mono text-[11px] font-semibold uppercase" style="color:var(--accent)">Case 2 · High-Ceiling Living Room (400 sq ft)</p>
+        <p class="text-xs font-semibold" style="color:var(--ink)">10 ft ceiling, 5.0 ACH wildfire smoke target</p>
+        <p class="text-xs">Formula: <code>(400 × 10 × 5.0) / 60 = 333 CFM</code> (566 m³/h). Notice the 2/3 rule would have suggested only 267 CFM—leaving you 66 CFM short during smoke alerts.</p>
+      </div>
+      <div class="rounded-xl border p-4 space-y-1.5" style="background:var(--surface);border-color:var(--border)">
+        <p class="font-mono text-[11px] font-semibold uppercase" style="color:var(--accent)">Case 3 · Open Basement (650 sq ft)</p>
+        <p class="text-xs font-semibold" style="color:var(--ink)">7.5 ft ceiling, 4.8 ACH mold-spore capture</p>
+        <p class="text-xs">Formula: <code>(650 × 7.5 × 4.8) / 60 = 390 CFM</code> (663 m³/h). Running <strong style="color:var(--ink)">two 200+ CFM units</strong> at opposite corners improves circulation and stays quieter than one maxed-out tower.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Honest limitations: what HEPA CADR cannot fix</h2>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li><strong style="color:var(--ink)">High humidity &amp; active mold growth:</strong> HEPA media traps airborne spores, but if basement humidity stays above 60% RH, colonies keep regenerating on drywall and joists. Pair filtration with a properly sized dehumidifier using our <a href="/" class="font-semibold underline" style="color:var(--accent)">DOE 2019 Dehumidifier Calculator</a>.</li>
+      <li><strong style="color:var(--ink)">Gases, paint VOCs, and heavy cooking odors:</strong> Standard CADR measures particulate removal only. Thin carbon mesh sheets saturate within days; meaningful VOC reduction requires heavy pelletized activated carbon (pounds of carbon, not grams) plus outdoor exhaust ventilation.</li>
+      <li><strong style="color:var(--ink)">Closed doors block airflow:</strong> Marketing claims like "cleans 1,800 sq ft in 1 hour (1 ACH)" assume a single open room and only 1 air change per hour—far too slow for allergies or smoke. Always size per closed room at 4.8+ ACH.</li>
+    </ul>
+  </section>
+
+  <section class="space-y-3" id="faq">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Why do brands advertise "covers 1,500 sq ft" on a 200 CFM purifier?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Those headline numbers assume only 1.0 air change per hour (1 ACH) instead of the AHAM/allergy standard of 4.8 ACH. A 200 CFM Smoke CADR purifier delivers 4.8 ACH in a 312 sq ft room (8 ft ceiling), which mathematically equals 1.0 ACH in a 1,500 sq ft open room—too slow for wildfire smoke or allergy relief.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Which CADR number matters most: Smoke, Dust, or Pollen?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Always size using the Smoke CADR rating. Smoke tests the smallest particles (0.09–1.0 microns), which are the hardest to capture and the lowest of the three ratings. If your Smoke CADR meets your room target, Dust and Pollen removal will automatically exceed it.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is it better to buy two medium air purifiers or one large unit?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'For rooms over 450–500 sq ft or L-shaped basements, two medium units placed on opposite walls usually deliver higher real-world CADR at lower noise levels than one giant unit running on high speed, because airflow reaches dead corners more evenly.',
+            },
+          },
+        ],
+      }).replace(/</g, '\\u003c')}
+    />
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Frequently asked questions</h2>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">Why do brands advertise "covers 1,500 sq ft" on a 200 CFM purifier?</summary>
+      <p class="mt-2">Those headlines assume only 1 air change per hour (1 ACH) instead of 4.8 ACH. At 4.8 ACH (8 ft ceiling), 200 CFM properly covers 312 sq ft—nearly 5× smaller than the 1 ACH marketing claim.</p>
+    </details>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">Which CADR number matters most: Smoke, Dust, or Pollen?</summary>
+      <p class="mt-2">Always size by Smoke CADR. Smoke measures the smallest, hardest-to-filter particles (0.09–1.0 µm), so sizing to Smoke CADR ensures Dust and Pollen filtration automatically exceed target ACH.</p>
+    </details>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">Is it better to buy two medium air purifiers or one large unit?</summary>
+      <p class="mt-2">In rooms above 450–500 sq ft or L-shaped layouts, two medium units at opposite ends eliminate dead zones and deliver the same combined CFM at noticeably lower decibel levels.</p>
+    </details>
+  </section>
+</GuideArticleLayout>

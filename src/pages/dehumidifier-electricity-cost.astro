@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolLandingGuide from '../components/ToolLandingGuide.astro';
+import TopicClusterLinks from '../components/TopicClusterLinks.astro';
+import MicroFeedbackBar from '../components/MicroFeedbackBar.astro';
+import { SITE } from '../config/site';
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PintCalc Dehumidifier Electricity Cost Calculator',
+  description: 'Calculate exact daily kWh, monthly electricity bill, and seasonal operating cost for 20, 35, 50, and 70-pint dehumidifiers.',
+  url: `${SITE.url}/dehumidifier-electricity-cost/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (Browser-Based)',
+  offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Electricity Cost Calculator', item: `${SITE.url}/dehumidifier-electricity-cost/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Dehumidifier Electricity Cost Calculator"
+  description="Calculate how much electricity a 20, 35, 50, or 70-pint dehumidifier costs per day, month, and summer season based on wattage and local $/kWh rate."
+  jsonLd={[appLd, breadcrumbLd]}
+>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 pt-6 sm:pt-8 pb-4 space-y-5" data-track-sec="power-cost-calculator">
+    <div class="space-y-1 border-b pb-4" style="border-color:var(--border)">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">ENERGY STAR IEF v5.0 · Operating Cost Estimator</p>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--ink)">Dehumidifier Electricity Cost Calculator</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-7 ui-card p-5 space-y-5">
+        <!-- Quick Wattage Presets -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold" style="color:var(--muted)">Quick unit wattage presets (ENERGY STAR DOE 2019)</span>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-wpreset="280" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">20–22 pt (~280 W)</button>
+            <button type="button" data-wpreset="425" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">35 pt (~425 W)</button>
+            <button type="button" data-wpreset="550" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent)">50 pt Basement (~550 W)</button>
+            <button type="button" data-wpreset="620" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">Desiccant (~620 W)</button>
+            <button type="button" data-wpreset="660" class="rounded-lg border px-2.5 py-1 font-medium cursor-pointer spring-press" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">70–80 pt Crawlspace (~660 W)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Power Draw (Watts)</span>
+            <input id="pwr-watts" name="watts" type="number" min="50" max="2500" step="10" value="550" class="w-full rounded-lg border px-3 py-2 font-mono text-sm font-bold tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Electricity Rate ($ / kWh)</span>
+            <input id="pwr-rate" name="rate" type="number" min="0.04" max="1.00" step="0.01" value="0.16" class="w-full rounded-lg border px-3 py-2 font-mono text-sm font-bold tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <label for="pwr-hours" class="font-semibold" style="color:var(--ink)">Compressor Runtime per Day</label>
+            <span id="pwr-hours-lbl" class="font-mono font-bold tabular-nums" style="color:var(--accent)">12 hours / day</span>
+          </div>
+          <input id="pwr-hours" name="hours" type="range" min="1" max="24" step="1" value="12" class="w-full accent-cyan-700 cursor-pointer" />
+          <div class="flex justify-between font-mono text-[10px]" style="color:var(--muted)">
+            <span>1 hr (Dry)</span>
+            <span>12 hrs (Typical basement)</span>
+            <span>24 hrs (Continuous)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Days per Month</span>
+            <input id="pwr-days" name="days" type="number" min="1" max="31" step="1" value="30" class="w-full rounded-lg border px-3 py-2 font-mono text-sm tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">Humid Season Length (Months)</span>
+            <input id="pwr-months" name="months" type="number" min="1" max="12" step="1" value="6" class="w-full rounded-lg border px-3 py-2 font-mono text-sm tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 ui-card p-5 space-y-4" style="background:var(--surface-alt)">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color:var(--border)">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">Estimated Power Bill</span>
+          <span class="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent)">Live kWh</span>
+        </div>
+
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span id="out-pwr-monthly" class="font-display text-4xl sm:text-5xl font-extrabold tabular-nums" style="color:var(--ink)">$31.68</span>
+            <span class="text-base font-bold" style="color:var(--muted)">/ month</span>
+          </div>
+          <p id="out-pwr-sub" class="mt-1 text-xs" style="color:var(--body)">198.0 kWh/month · 6.60 kWh/day at $0.16/kWh</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-lg border p-3" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">Humid Season Total</div>
+            <div id="out-pwr-season" class="mt-0.5 font-mono text-base font-bold tabular-nums" style="color:var(--ink)">$190.08</div>
+          </div>
+          <div class="rounded-lg border p-3" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">12-Month Continuous</div>
+            <div id="out-pwr-annual" class="mt-0.5 font-mono text-base font-bold tabular-nums" style="color:var(--ink)">$380.16</div>
+          </div>
+        </div>
+
+        <button type="button" id="pwr-copy" class="ui-btn-primary w-full px-4 py-2.5 text-xs font-semibold cursor-pointer">Copy Power Cost Breakdown</button>
+      </div>
+    </div>
+
+    <p class="text-xs text-center" style="color:var(--muted)">
+      Runs 100% locally in your browser — zero server uploads.{' '}
+      <a href="/data-handling/" class="underline font-semibold" style="color:var(--accent)">Data Handling</a>
+    </p>
+    <MicroFeedbackBar />
+
+    <!-- Reference Comparison Table -->
+    <div class="pt-2 space-y-2">
+      <h2 class="font-display text-lg font-bold" style="color:var(--ink)">Typical Dehumidifier Operating Cost by Size (at $0.16/kWh · 12 hrs/day)</h2>
+      <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">DOE 2019 Unit Tier</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Typical Watts</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Daily kWh (12h)</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Monthly Cost</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">6-Month Season</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono text-xs">
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">20–22 Pint Compact</td><td class="px-4 py-2">280 W</td><td class="px-4 py-2">3.36 kWh</td><td class="px-4 py-2">$16.13/mo</td><td class="px-4 py-2">$96.77</td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">35 Pint Mid-Size</td><td class="px-4 py-2">425 W</td><td class="px-4 py-2">5.10 kWh</td><td class="px-4 py-2">$24.48/mo</td><td class="px-4 py-2">$146.88</td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">50 Pint Basement</td><td class="px-4 py-2">550 W</td><td class="px-4 py-2">6.60 kWh</td><td class="px-4 py-2">$31.68/mo</td><td class="px-4 py-2">$190.08</td></tr>
+            <tr><td class="px-4 py-2">70–80 Pint Crawlspace</td><td class="px-4 py-2">660 W</td><td class="px-4 py-2">7.92 kWh</td><td class="px-4 py-2">$38.02/mo</td><td class="px-4 py-2">$228.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ToolLandingGuide
+    toolName="PintCalc Dehumidifier Electricity Cost Calculator"
+    lastTested="2026-12-22"
+    answerSummary="At the 2026 U.S. average electricity rate of $0.16/kWh, a 50-pint ENERGY STAR basement dehumidifier (~550 W) running 12 hours per day uses 6.6 kWh/day and costs $31.68 per month ($190 for a 6-month humid season). Running the compressor continuously 24/7 doubles the bill to $63.36/month."
+    steps={[
+      { title: 'Pick a preset or enter nameplate wattage', detail: 'Check the wattage sticker on the back of your dehumidifier (typically 280 W for 22-pt, 425 W for 35-pt, and 550 W for 50-pt ENERGY STAR units).' },
+      { title: 'Set real compressor runtime hours', detail: 'Most properly sized basement units cycle the compressor 8 to 14 hours per day; only undersized units or leaky basements run 24 hours.' },
+      { title: 'Enter your utility $/kWh rate', detail: 'Check your electric bill (usually $0.12–$0.18/kWh in most U.S. states, or $0.28–$0.45/kWh in California, New England, and Hawaii).' },
+    ]}
+    workedExample={{
+      scenario: '50-pint ENERGY STAR basement dehumidifier drawing 550 W, cycling 12 hours/day across a 6-month humid season (May–October) at $0.16/kWh.',
+      inputs: [
+        { label: 'Measured Power Draw', value: '550 Watts' },
+        { label: 'Compressor Runtime', value: '12 hours / day' },
+        { label: 'Utility Rate', value: '$0.16 / kWh' },
+        { label: 'Season Length', value: '6 months (30 days/mo)' },
+      ],
+      outputs: [
+        { label: 'Daily Energy Use', value: '6.60 kWh / day' },
+        { label: 'Monthly Bill', value: '$31.68 / month (198 kWh)' },
+        { label: '6-Month Humid Season', value: '$190.08' },
+      ],
+      note: 'Why an undersized dehumidifier can cost MORE to run: a 30-pint unit drawing 380 W for 24 hours/day uses 9.12 kWh/day ($43.78/mo), while a 50-pint unit drawing 550 W for 11 hours/day uses only 6.05 kWh/day ($29.04/mo).',
+    }}
+    methodology={{
+      summary: 'Converts electrical wattage into kilowatt-hours (kWh) per day, month, and season. Fan-only standby draw (typically 30–50 W when the compressor cycles off) is modest compared to compressor load, so enter actual compressor run hours rather than total plugged-in hours.',
+      formula: 'Daily_kWh = (Watts / 1000) × Daily_Hours\nMonthly_Cost = Daily_kWh × Days_Per_Month × Rate_USD_Per_kWh',
+      sources: [
+        { label: 'U.S. EIA Electric Power Monthly — Average Residential Retail Price', url: 'https://www.eia.gov/electricity/monthly/' },
+        { label: 'ENERGY STAR Dehumidifier Integrated Energy Factor (IEF)', url: 'https://www.energystar.gov/products/dehumidifiers' },
+      ],
+    }}
+    limitations={[
+      'Does not model time-of-use (TOU) utility peak pricing tiers; if your utility bills 2× higher between 4 PM and 9 PM, use a smart plug timer or enter a blended rate.',
+      'Does not include secondary air-conditioning load: compressor dehumidifiers reject ~1,900 BTU/hr of waste heat into the room, slightly raising AC load if placed inside an air-conditioned living room.',
+      'Actual compressor duty cycle drops sharply once drywall, framing, and carpet dry out after the first 7–10 days of operation.',
+    ]}
+    concept={{
+      heading: 'Why raising your humidistat from 40% to 50% RH cuts bills by ~30%',
+      paragraphs: [
+        'Pulling indoor air from 65% down to 50% RH removes large volumes of water quickly because vapor pressure is high. Trying to drag a basement from 50% down to 35%–40% RH forces the compressor to run almost continuously for very little extra mold protection.',
+        'For most residential basements, setting your humidistat to 45%–50% RH keeps dust mites and mold dormant while trimming compressor runtime to 8–12 hours per day. Always confirm the unit’s built-in display against an inexpensive $10 standalone digital hygrometer, since onboard sensors routinely drift 4–6% high.',
+      ],
+    }}
+    faqs={[
+      {
+        question: 'Does running a dehumidifier 24/7 run up the electric bill?',
+        answer: 'Yes. A 550 W 50-pint dehumidifier running its compressor 24 hours a day consumes 13.2 kWh/day (396 kWh/month), which costs $63.36/month at $0.16/kWh or over $135/month in $0.35/kWh utility areas. Leaving it plugged in 24/7 on a 50% RH humidistat is fine only when the compressor actually cycles off.',
+      },
+      {
+        question: 'Do ENERGY STAR dehumidifiers really save electricity?',
+        answer: 'ENERGY STAR portable units (≤50 pints) must achieve an Integrated Energy Factor (IEF) of at least 1.85 L/kWh compared to ~1.57 L/kWh for non-certified baseline units — roughly 15% lower electricity consumption per liter of water removed.',
+      },
+    ]}
+  />
+
+  <TopicClusterLinks
+    heading="Related dehumidifier sizing tools"
+    pillar={{ title: 'Dehumidifier Size Calculator', href: '/' }}
+    relatedTools={[
+      { title: 'Dehumidifier Size Calculator (DOE 2019)', href: '/', desc: 'Find the right pint tier so your unit does not run 24/7.' },
+      { title: '18-Model Dehumidifier Spec & Wattage Table', href: '/chart/#models', desc: 'Compare published wattage and ENERGY STAR IEF across 18 real models.' },
+      { title: 'DOE 2019 ↔ Pre-2019 Pint Converter', href: '/doe-2019-pint-converter/', desc: 'Convert older box ratings to current DOE 2019 pints and liters/day.' },
+    ]}
+    relatedGuides={[
+      { title: 'Basement Dehumidifier Below 65°F Guide', href: '/guides/basement-dehumidifier-low-temp/', desc: 'Why frost cycling wastes watts in cool basements.' },
+    ]}
+  />
+
+  <script>
+    import { calculatePowerCost } from '../lib/sizing-engine';
+    import { safeCopyText } from '../lib/checkout-client';
+
+    const wattsEl = document.getElementById('pwr-watts') as HTMLInputElement | null;
+    const rateEl = document.getElementById('pwr-rate') as HTMLInputElement | null;
+    const hoursEl = document.getElementById('pwr-hours') as HTMLInputElement | null;
+    const daysEl = document.getElementById('pwr-days') as HTMLInputElement | null;
+    const monthsEl = document.getElementById('pwr-months') as HTMLInputElement | null;
+    const copyBtn = document.getElementById('pwr-copy');
+    let summary = '';
+
+    function calc() {
+      if (!wattsEl || !rateEl || !hoursEl || !daysEl || !monthsEl) return;
+      const res = calculatePowerCost({
+        watts: Number(wattsEl.value) || 550,
+        dailyHours: Number(hoursEl.value) || 12,
+        daysPerMonth: Number(daysEl.value) || 30,
+        rateUsd: Number(rateEl.value) || 0.16,
+        seasonMonths: Number(monthsEl.value) || 6,
+      });
+      const setTxt = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('pwr-hours-lbl', `${res.dailyHours} hours / day`);
+      setTxt('out-pwr-monthly', `$${res.monthlyCostUsd.toFixed(2)}`);
+      setTxt('out-pwr-sub', `${res.monthlyKwh.toFixed(1)} kWh/month · ${res.dailyKwh.toFixed(2)} kWh/day at $${res.rateUsd.toFixed(2)}/kWh`);
+      setTxt('out-pwr-season', `$${res.seasonalCostUsd.toFixed(2)} (${res.seasonMonths} mo)`);
+      setTxt('out-pwr-annual', `$${res.annualCostUsd.toFixed(2)} / yr`);
+      summary = `PintCalc Electricity Estimate — ${res.watts}W × ${res.dailyHours}h/day × ${res.daysPerMonth}d @ $${res.rateUsd.toFixed(2)}/kWh => ${res.dailyKwh} kWh/day, $${res.monthlyCostUsd.toFixed(2)}/mo, $${res.seasonalCostUsd.toFixed(2)} per ${res.seasonMonths}-month season.`;
+    }
+
+    [wattsEl, rateEl, hoursEl, daysEl, monthsEl].forEach((el) => el?.addEventListener('input', calc));
+    document.querySelectorAll<HTMLButtonElement>('[data-wpreset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!wattsEl) return;
+        wattsEl.value = btn.dataset.wpreset || '550';
+        calc();
+      });
+    });
+    copyBtn?.addEventListener('click', async () => {
+      const ok = await safeCopyText(summary);
+      if (ok && copyBtn) {
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = '✓ Copied Breakdown';
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      }
+    });
+    calc();
+  </script>
+</BaseLayout>

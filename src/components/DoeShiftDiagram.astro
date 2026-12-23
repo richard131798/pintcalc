@@ -1,0 +1,88 @@
+---
+/**
+ * Original Inline SVG Engineering Diagram:
+ * DOE 2019 (65°F / 60% RH) vs. Pre-2019 (80°F / 60% RH) Label Comparison
+ * Zero external image requests; theme-aware via CSS custom properties.
+ */
+const rows = [
+  { label: 'Compact', doe: 20, pre: 30, liters: '9.5 L/d' },
+  { label: 'Small-Mid', doe: 30, pre: 45, liters: '14.2 L/d' },
+  { label: 'Mid-Size', doe: 35, pre: 50, liters: '16.6 L/d' },
+  { label: 'Basement', doe: 50, pre: 70, liters: '23.7 L/d' },
+  { label: 'Whole-Home', doe: 70, pre: 95, liters: '33.1 L/d' },
+];
+const maxVal = 100;
+const barMaxW = 360;
+---
+<figure class="rounded-xl border p-4 sm:p-5 space-y-3" style="background:var(--surface);border-color:var(--border)">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <p class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color:var(--accent)">Engineering Diagram · U.S. DOE 10 CFR Part 430</p>
+      <h3 class="font-display text-sm sm:text-base font-bold" style="color:var(--ink)">Same Hardware, Different Box Label: DOE 2019 (65°F) vs. Pre-2019 (80°F)</h3>
+    </div>
+    <div class="flex items-center gap-3 text-[11px] font-mono" style="color:var(--muted)">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-2.5 rounded-sm" style="background:var(--accent)"></span>
+        DOE 2019 (65°F)
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-2.5 rounded-sm" style="background:var(--muted);opacity:0.45"></span>
+        Legacy Pre-2019 (80°F)
+      </span>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <svg
+      viewBox="0 0 640 245"
+      role="img"
+      aria-label="Horizontal bar chart comparing DOE 2019 65 degrees Fahrenheit dehumidifier pint ratings against legacy Pre-2019 80 degrees Fahrenheit ratings for identical hardware"
+      class="w-full h-auto min-w-[460px]"
+    >
+      {/* Subtle vertical gridlines */}
+      {[0, 25, 50, 75, 100].map((tick) => {
+        const x = 135 + (tick / maxVal) * barMaxW;
+        return (
+          <g>
+            <line x1={x} y1="12" x2={x} y2="212" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
+            <text x={x} y="232" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--muted)">
+              {tick} pt
+            </text>
+          </g>
+        );
+      })}
+
+      {rows.map((r, i) => {
+        const y = 20 + i * 39;
+        const doeW = Math.round((r.doe / maxVal) * barMaxW);
+        const preW = Math.round((r.pre / maxVal) * barMaxW);
+        return (
+          <g>
+            <text x="8" y={y + 13} font-size="11.5" font-weight="700" font-family="Inter, sans-serif" fill="var(--ink)">
+              {r.label}
+            </text>
+            <text x="8" y={y + 26} font-size="10" font-family="JetBrains Mono, monospace" fill="var(--muted)">
+              {r.liters}
+            </text>
+
+            {/* DOE 2019 bar */}
+            <rect x="135" y={y} width={doeW} height="13" rx="3" fill="var(--accent)" />
+            <text x={141 + doeW} y={y + 10.5} font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="var(--accent)">
+              {r.doe} pt (DOE 2019)
+            </text>
+
+            {/* Pre-2019 bar */}
+            <rect x="135" y={y + 16} width={preW} height="11" rx="3" fill="var(--muted)" opacity="0.38" />
+            <text x={141 + preW} y={y + 25} font-size="10" font-family="JetBrains Mono, monospace" fill="var(--muted)">
+              ~{r.pre} pt (Legacy 80°F)
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+
+  <figcaption class="text-xs leading-relaxed" style="color:var(--muted)">
+    Why this trips up buyers: a modern <strong>50-pint DOE 2019</strong> dehumidifier removes the exact same daily water volume (~23.7 L/day) as a legacy <strong>70-pint</strong> unit tested at 80°F. Never replace an old 70-pint label with a commercial 70-pint unit unless your basement actually needs ~95 pre-2019 pints.
+  </figcaption>
+</figure>

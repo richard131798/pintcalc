@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import XinyuanDatasetBlock from '../components/XinyuanDatasetBlock.astro';
+import TopicClusterLinks from '../components/TopicClusterLinks.astro';
+import DoeShiftDiagram from '../components/DoeShiftDiagram.astro';
+import { SITE } from '../config/site';
+import { DOE_2019_CHART_ROWS, DOE_CONVERSION_TABLE } from '../lib/sizing-engine';
+import { DEHUMIDIFIER_MODELS } from '../lib/models-data';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'DOE 2019 Size Chart', item: `${SITE.url}/chart/` },
+  ],
+};
+
+const roomMatrixRows = DOE_2019_CHART_ROWS.map((r) => ({
+  sqft: r.labelSqFt,
+  sqm: r.labelSqM,
+  mod: `${r.moderately_damp} pt (${(r.moderately_damp * 0.473176).toFixed(1)} L)`,
+  very: `${r.very_damp} pt (${(r.very_damp * 0.473176).toFixed(1)} L)`,
+  wet: `${r.wet} pt (${(r.wet * 0.473176).toFixed(1)} L)`,
+  ext: `${r.extremely_wet} pt (${(r.extremely_wet * 0.473176).toFixed(1)} L)`,
+}));
+
+const conversionRows = DOE_CONVERSION_TABLE.map((c) => ({
+  doe2019: `${c.doe2019Pints} Pints/Day`,
+  pre2019: `~${c.pre2019Pints} Pints/Day`,
+  liters: `${c.litersPerDay} L/Day`,
+  watts: `~${c.typicalWatts} W`,
+  coverage: c.typicalCoverage,
+}));
+
+const modelSpecRows = DEHUMIDIFIER_MODELS.map((m) => ({
+  model: `${m.brand} ${m.model}`,
+  tier: m.tierLabel,
+  capacity: `${m.doe2019Pints} pt (${m.litersPerDay} L/d)`,
+  power: `~${m.typicalWatts} W (IEF ${m.iefLkwh})`,
+  pump: m.hasBuiltInPump ? 'Yes (Built-in)' : m.tankGallons ? `No (${m.tankGallons} gal tank)` : 'Drain line only',
+  minTemp: `${m.minTempF}°F`,
+  price: m.typicalPriceUsd,
+  tradeoff: m.honestTradeoff,
+}));
+---
+
+<BaseLayout
+  title="Dehumidifier Size Chart: DOE 2019 & Liters"
+  description="Complete DOE 2019 dehumidifier room size chart in sq ft, m², US pints/day, liters/day, pre-2019 equivalents, and 18 verified model specs (CSV & JSON)."
+  jsonLd={[breadcrumbLd]}
+>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 pt-8 pb-2 space-y-4">
+    <p class="font-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--accent)">Structured Reference Dataset · 2026 Verified</p>
+    <h1 class="font-display text-3xl font-extrabold tracking-tight" style="color:var(--ink)">Dehumidifier Size Chart: DOE 2019, Metric &amp; Model Specs</h1>
+    <p class="max-w-3xl text-sm leading-relaxed" style="color:var(--muted)">
+      Look up exact portable dehumidifier capacities by floor area (500 to 4,500 sq ft / 46 to 418 m²), convert legacy pre-2019 labels to current DOE 2019 ratings, or inspect our 18-model residential &amp; crawlspace spec table. Need ceiling-height or &lt;65°F basement frost adjustment? Run our{' '}
+      <a href="/" class="font-semibold underline" style="color:var(--accent)">interactive Dehumidifier Size Calculator</a>.
+    </p>
+    <DoeShiftDiagram />
+  </section>
+
+  <XinyuanDatasetBlock
+    datasetId="doe-2019-room-size-chart"
+    title="Room Area to DOE 2019 Capacity Chart (8 ft Ceilings)"
+    asOfDate="2026-12-22"
+    proseSummary="Under the June 2019 DOE test standard (65°F, 60% RH), a 500 sq ft room needs 20–30 pints/day (9.5–14.2 L/day), a 1,500 sq ft room needs 25–40 pints/day (11.8–18.9 L/day), a 2,500 sq ft space needs 35–50 pints/day (16.6–23.7 L/day), and a 3,500–4,500 sq ft wet basement requires 50–70 pints/day (23.7–33.1 L/day)."
+    methodology="Derived from ENERGY STAR portable dehumidifier sizing guidance aligned to U.S. DOE 10 CFR Part 430 Subpart B Appendix X1 (65°F, 60% RH test chamber). Metric liter values use 1 US liquid pint = 0.473176 L."
+    columns={[
+      { key: 'sqft', label: 'Room Area (sq ft)' },
+      { key: 'sqm', label: 'Area (m²)' },
+      { key: 'mod', label: 'Moderately Damp' },
+      { key: 'very', label: 'Very Damp' },
+      { key: 'wet', label: 'Wet' },
+      { key: 'ext', label: 'Extremely Wet' },
+    ]}
+    rows={roomMatrixRows}
+    sources={[
+      { label: 'U.S. DOE 10 CFR Part 430 Appendix X1', url: 'https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-B/appendix-Appendix%20X1%20to%20Subpart%20B%20of%20Part%20430' },
+      { label: 'ENERGY STAR Dehumidifiers Guidance', url: 'https://www.energystar.gov/products/dehumidifiers' },
+    ]}
+  />
+
+  <XinyuanDatasetBlock
+    datasetId="doe-2019-vs-pre2019-conversion"
+    title="DOE 2019 vs. Pre-2019 Pint Rating Conversion Table"
+    asOfDate="2026-12-22"
+    proseSummary="Because the 2019 DOE standard lowered chamber temperature from 80°F to 65°F, legacy pre-2019 pint labels run roughly 40–45% higher than modern DOE 2019 labels for identical hardware: a modern 20-pint unit equals a legacy 30-pint unit (9.5 L/day), a modern 30-pint equals a legacy 45-pint (14.2 L/day), a modern 35-pint equals a legacy 50-pint (16.6 L/day), and a modern 50-pint equals a legacy 70-pint unit (23.7 L/day)."
+    methodology="Standard retail equivalence mapping published during the June 2019 DOE Appendix X1 transition; typical wattage assumes ENERGY STAR IEF around 1.85 L/kWh for portable units up to 50 pints."
+    columns={[
+      { key: 'doe2019', label: 'DOE 2019 Rating (65°F)' },
+      { key: 'pre2019', label: 'Legacy Pre-2019 (80°F)' },
+      { key: 'liters', label: 'Metric (L/day)' },
+      { key: 'watts', label: 'Typical Draw' },
+      { key: 'coverage', label: 'Typical Coverage' },
+    ]}
+    rows={conversionRows}
+    sources={[
+      { label: 'ENERGY STAR 2019 Test Procedure Transition', url: 'https://www.energystar.gov/products/dehumidifiers' },
+    ]}
+  />
+
+  <div id="models" class="scroll-mt-16">
+    <XinyuanDatasetBlock
+      datasetId="pintcalc-18-model-specs-2026"
+      title="18-Model Residential, Desiccant & Crawlspace Specification Dataset"
+      asOfDate="2026-12-22"
+      proseSummary="Across 18 widely available residential, desiccant, and crawlspace dehumidifiers compiled as of December 2026, ENERGY STAR 20–22 pint compact models draw 265–295 W ($165–$220), 35-pint mid-size units draw 415–435 W ($185–$255), 50-pint basement models draw 540–565 W ($245–$345, with built-in pumps adding ~$40–$55), desiccant models operate down to 34°F at 580–650 W, and crawlspace units deliver 55–80 DOE pints at 2.25–2.50 L/kWh IEF."
+      methodology="Compiled from published manufacturer specification sheets and ENERGY STAR qualified product listings. All compressor ratings follow DOE 2019 (65°F / 60% RH); every row documents an explicit hardware trade-off rather than promotional ratings."
+      columns={[
+        { key: 'model', label: 'Brand & Model' },
+        { key: 'tier', label: 'Sizing Tier' },
+        { key: 'capacity', label: 'DOE 2019 / Metric' },
+        { key: 'power', label: 'Power & IEF' },
+        { key: 'pump', label: 'Drain / Pump' },
+        { key: 'minTemp', label: 'Min Temp' },
+        { key: 'price', label: 'Typical Street Price' },
+        { key: 'tradeoff', label: 'Notable Trade-off' },
+      ]}
+      rows={modelSpecRows}
+      sources={[
+        { label: 'ENERGY STAR Certified Dehumidifiers Product Finder', url: 'https://www.energystar.gov/productfinder/product/certified-dehumidifiers/results' },
+      ]}
+    />
+  </div>
+
+  <TopicClusterLinks
+    heading="Use these numbers in an interactive sizing calculation"
+    pillar={{ title: 'Dehumidifier Size Calculator', href: '/' }}
+    relatedTools={[
+      { title: 'Dehumidifier Size Calculator (Custom Ceiling & Temp)', href: '/', desc: 'Adjust for >8 ft ceilings, <65°F frost limits, and local kWh electricity cost.' },
+      { title: 'Dehumidifier Electricity Cost Calculator', href: '/dehumidifier-electricity-cost/', desc: 'Calculate monthly and seasonal kWh electricity bills by wattage and runtime.' },
+      { title: 'DOE 2019 ↔ Pre-2019 ↔ Liters Converter', href: '/doe-2019-pint-converter/', desc: 'Instant 3-way pint and liter conversion for replacing older units.' },
+      { title: 'CADR Air Purifier Room Size Calculator', href: '/cadr-air-purifier/', desc: 'Size an air purifier for the same room using the AHAM 2/3 rule and custom ACH.' },
+    ]}
+    relatedGuides={[
+      { title: 'Low-Temperature Basement Dehumidifier Guide (<65°F)', href: '/guides/basement-dehumidifier-low-temp/', desc: 'Why compressor capacity drops in cool basements and when to buy desiccant.' },
+    ]}
+  />
+</BaseLayout>

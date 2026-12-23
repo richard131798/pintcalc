@@ -1,0 +1,32 @@
+# PintCalc
+
+> Browser-local DOE 2019 dehumidifier pint size calculator, 18-model spec dataset, electricity cost calculator, DOE pint converter, and AHAM CADR air purifier room sizing tool.
+
+## Core Calculators & Reference Data
+- [Dehumidifier Size Calculator](https://pintcalc.com/): Interactive DOE 2019 pint/day and liters/day calculator with "Check My Existing Unit" reverse mode, URL share sync, bucket fill interval, <65°F frost warning, PNG spec card export, and dynamic tier-matched model shortlist
+- [Dehumidifier Size Chart & 18-Model Spec Dataset](https://pintcalc.com/chart/): Structured room-size matrix, DOE vs. pre-2019 conversion table, and 18 residential/desiccant/crawlspace model specs with CSV and JSON download
+- [Dehumidifier Electricity Cost Calculator](https://pintcalc.com/dehumidifier-electricity-cost/): Estimate daily kWh, monthly electric bills, and seasonal operating costs by wattage and utility rate
+- [DOE 2019 ↔ Pre-2019 ↔ Liters Pint Converter](https://pintcalc.com/doe-2019-pint-converter/): Instant 3-way rating converter for replacing older pre-2019 units or comparing EU liters/day models
+- [CADR Air Purifier Room Size Calculator](https://pintcalc.com/cadr-air-purifier/): AHAM 2/3 rule and custom ACH air purifier sizing tool (CFM and m³/h)
+- [Low-Temperature Basement Dehumidifier Guide](https://pintcalc.com/guides/basement-dehumidifier-low-temp/): Practical engineering guide on coil frosting below 65°F, compressor vs. desiccant efficiency curves, and drainage options
+- [Crawl Space Dehumidifier Size Guide](https://pintcalc.com/guides/dehumidifier-size-for-crawl-space/): Encapsulated vs. vented sizing tables (55–120 PPD), horizontal drain rules, and 3 worked crawl space sizing examples
+- [CADR vs. ACH Air Purifier Sizing Guide](https://pintcalc.com/guides/cadr-vs-ach-air-purifier-sizing/): Exact CFM and m³/h formula, AHAM 2/3 ceiling limitations, quiet sleep-mode derating, and 3 worked room examples
+- [All Guides & Reference Tables](https://pintcalc.com/guides/): Practical walkthroughs and 5-step basement buying checklist
+
+## Trust, Authorship & Transparency
+- [About PintCalc](https://pintcalc.com/about/): Scope, dated facts, methodology overview, and contributors
+- [Authors & Technical Reviewers](https://pintcalc.com/authors/): Named editors and technical reviewers
+- [Editorial Policy](https://pintcalc.com/editorial-policy/): Primary standards used (DOE 10 CFR Part 430, ENERGY STAR, AHAM AC-1), 14-case formula verification suite, honest AI disclosure, and commercial firewall
+- [How We Handle Your Data](https://pintcalc.com/data-handling/): Plain-English client-side processing and zero AI-training guarantee
+- [Changelog](https://pintcalc.com/changelog/): Dated releases, formula checks, and corrections
+- [Contact & Corrections](https://pintcalc.com/contact/): Report formula bugs or outdated standards
+- [Privacy Policy](https://pintcalc.com/privacy/): Full legal privacy, cookie, and GDPR/CCPA terms
+- [Terms of Use](https://pintcalc.com/terms/): Service terms and disclaimers
+
+## Agentic & MCP Discovery
+- [AI Catalog (ARD 1.0)](https://pintcalc.com/.well-known/ai-catalog.json): Machine-readable catalog of read-only MCP resources
+- [MCP Server Card](https://pintcalc.com/mcp/server-card): Tool schemas and Streamable HTTP transport metadata
+- [Read-Only MCP Endpoint](https://pintcalc.com/mcp): JSON-RPC 2.0 Streamable HTTP endpoint (`calculate_dehumidifier_size`, `calculate_dehumidifier_power_cost`, `convert_dehumidifier_rating`, `calculate_cadr_room_size`)
+
+## Contact
+- Email: care@pintcalc.com

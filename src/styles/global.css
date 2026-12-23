@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "@mf/core/astro/components-tailwind.css";
+
+@layer base {
+  :root,
+  html[data-theme="light"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-alt: #F8F9FA;
+    --sidebar-bg: #F8F9FA;
+    --ink: #111111;
+    --body: #374151;
+    --muted: #525B69;
+    --accent: #0E7490;
+    --accent-soft: #ECFEFF;
+    --accent-ink: #FFFFFF;
+    --primary-cta: #111111;
+    --primary-cta-ink: #FFFFFF;
+    --border: #E5E7EB;
+    --warn-bg: #FFFBEB;
+    --warn-border: #F59E0B;
+    --warn-ink: #92400E;
+    --radius: 12px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --bg-ivory: var(--bg);
+    --bg-paper: var(--surface);
+    --ink-primary: var(--ink);
+    --ink-muted: var(--muted);
+    --accent-sage: var(--accent);
+    --accent-gold: var(--accent);
+    --border-warm: var(--border);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0B111B;
+    --surface: #111827;
+    --surface-alt: #162032;
+    --sidebar-bg: #0E1523;
+    --ink: #F8FAFC;
+    --body: #CBD5E1;
+    --muted: #94A3B8;
+    --accent: #22D3EE;
+    --accent-soft: #0F2937;
+    --accent-ink: #082F49;
+    --primary-cta: #F8FAFC;
+    --primary-cta-ink: #0B111B;
+    --border: #1F2937;
+    --warn-bg: #2A1E0A;
+    --warn-border: #D97706;
+    --warn-ink: #FCD34D;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display, .font-serif-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ui-card, .paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ui-btn-primary {
+  background: var(--primary-cta);
+  color: var(--primary-cta-ink);
+  border-radius: 10px;
+  transition: transform 180ms var(--ease-spring), opacity 150ms ease;
+}
+
+.ui-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.ui-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.spring-press {
+  transition: transform 180ms var(--ease-spring), background-color 150ms ease;
+}
+
+.spring-press:active {
+  transform: scale(0.97);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media print {
+  aside, header, footer, nav, .no-print, button {
+    display: none !important;
+  }
+  body {
+    padding-left: 0 !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+}

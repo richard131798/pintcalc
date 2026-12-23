@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolLandingGuide from '../components/ToolLandingGuide.astro';
+import TopicClusterLinks from '../components/TopicClusterLinks.astro';
+import MicroFeedbackBar from '../components/MicroFeedbackBar.astro';
+import { SITE } from '../config/site';
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PintCalc CADR Air Purifier Room Size Calculator',
+  description: 'Calculate exact AHAM CADR (CFM and m³/h) for any room size, ceiling height, and target air changes per hour.',
+  url: `${SITE.url}/cadr-air-purifier/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (Browser-Based)',
+  offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'CADR Air Purifier Calculator', item: `${SITE.url}/cadr-air-purifier/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="CADR Air Purifier Calculator (CFM & m³/h)"
+  description="Calculate required AHAM CADR airflow (CFM and m³/h) from room size, ceiling height, and target ACH (4 to 5 ACH for wildfire smoke & allergies)."
+  jsonLd={[appLd, breadcrumbLd]}
+>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 pt-6 sm:pt-8 pb-4 space-y-5" data-track-sec="cadr-calculator">
+    <div class="flex flex-wrap items-end justify-between gap-3 border-b pb-4" style="border-color:var(--border)">
+      <div class="space-y-1 max-w-2xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--accent)">AHAM AC-1 Standard · 2/3 Rule &amp; Custom ACH</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--ink)">CADR Air Purifier Room Size Calculator</h1>
+      </div>
+      <div class="inline-flex rounded-lg border p-0.5 text-xs font-semibold" style="background:var(--surface-alt);border-color:var(--border)">
+        <button type="button" id="cadr-us" class="rounded-md px-3 py-1.5 cursor-pointer" style="background:var(--surface);color:var(--ink)">US (sq ft · CFM)</button>
+        <button type="button" id="cadr-metric" class="rounded-md px-3 py-1.5 cursor-pointer" style="color:var(--muted)">Metric (m² · m³/h)</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-7 ui-card p-5 space-y-5">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-3">
+            <label for="cadr-area" class="text-xs font-semibold" style="color:var(--ink)">1. Room Area (<span id="cadr-area-lbl">sq ft</span>)</label>
+            <input id="cadr-area" name="cadr_area" type="number" min="40" max="5000" step="10" value="350" class="w-28 rounded-lg border px-2.5 py-1 text-right font-mono text-sm font-bold tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </div>
+          <input id="cadr-area-range" type="range" min="80" max="1500" step="10" value="350" class="w-full accent-cyan-700 cursor-pointer" aria-label="Room area slider" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">2. Ceiling Height (<span id="cadr-ceil-lbl">ft</span>)</span>
+            <input id="cadr-ceil" name="cadr_ceiling" type="number" min="6" max="24" step="0.5" value="8" class="w-full rounded-lg border px-3 py-2 font-mono text-sm tabular-nums" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold" style="color:var(--ink)">3. Target Air Changes / Hour (ACH)</span>
+            <select id="cadr-ach" name="cadr_ach" class="w-full rounded-lg border px-3 py-2 text-sm" style="background:var(--surface-alt);border-color:var(--border);color:var(--ink)">
+              <option value="4">4.0 ACH — General Dust &amp; Daily Use</option>
+              <option value="4.8" selected>4.8 ACH — AHAM Verifide Standard (2/3 Rule)</option>
+              <option value="5">5.0 ACH — Allergies, Asthma &amp; Pets</option>
+              <option value="6">6.0 ACH — Wildfire Smoke / Heavy Odor</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 ui-card p-5 space-y-4" style="background:var(--surface-alt)">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color:var(--border)">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">Minimum Required CADR</span>
+          <span class="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent)">AHAM AC-1</span>
+        </div>
+
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span id="cadr-out-primary" class="font-display text-4xl sm:text-5xl font-extrabold tabular-nums" style="color:var(--ink)">224</span>
+            <span id="cadr-out-unit" class="text-base font-bold" style="color:var(--muted)">CFM CADR</span>
+          </div>
+          <p class="mt-1 text-xs" style="color:var(--body)">Look for an independent Smoke CADR rating at or above this figure on max speed (or +30% if running on quiet sleep mode).</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-lg border p-3" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">Metric Airflow</div>
+            <div id="cadr-out-m3h" class="mt-0.5 font-mono text-base font-bold tabular-nums" style="color:var(--ink)">381 m³/h</div>
+          </div>
+          <div class="rounded-lg border p-3" style="background:var(--surface);border-color:var(--border)">
+            <div class="text-[11px]" style="color:var(--muted)">AHAM 2/3 Baseline</div>
+            <div id="cadr-out-23" class="mt-0.5 font-mono text-base font-bold tabular-nums" style="color:var(--ink)">234 CFM</div>
+          </div>
+        </div>
+
+        <button type="button" id="cadr-copy" class="ui-btn-primary w-full px-4 py-2.5 text-xs font-semibold cursor-pointer">Copy CADR Spec</button>
+      </div>
+    </div>
+
+    <p class="text-xs text-center" style="color:var(--muted)">
+      Runs 100% locally in your browser — zero server uploads.{' '}
+      <a href="/data-handling/" class="underline font-semibold" style="color:var(--accent)">Data Handling</a>
+    </p>
+    <MicroFeedbackBar />
+
+    <div class="pt-2 space-y-2">
+      <h2 class="font-display text-lg font-bold" style="color:var(--ink)">Quick CADR Reference Table (8 ft Ceiling · AHAM 4.8 ACH)</h2>
+      <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Room Size</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Min Smoke CADR (4.8 ACH)</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Metric Airflow</th>
+              <th class="px-4 py-2 font-semibold" style="color:var(--ink)">Wildfire Smoke (6 ACH)</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono text-xs">
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">150 sq ft (14 m²)</td><td class="px-4 py-2">100 CFM</td><td class="px-4 py-2">170 m³/h</td><td class="px-4 py-2">120 CFM (204 m³/h)</td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">300 sq ft (28 m²)</td><td class="px-4 py-2">200 CFM</td><td class="px-4 py-2">340 m³/h</td><td class="px-4 py-2">240 CFM (408 m³/h)</td></tr>
+            <tr class="border-b" style="border-color:var(--border)"><td class="px-4 py-2">450 sq ft (42 m²)</td><td class="px-4 py-2">300 CFM</td><td class="px-4 py-2">510 m³/h</td><td class="px-4 py-2">360 CFM (612 m³/h)</td></tr>
+            <tr><td class="px-4 py-2">600 sq ft (56 m²)</td><td class="px-4 py-2">400 CFM</td><td class="px-4 py-2">680 m³/h</td><td class="px-4 py-2">480 CFM (816 m³/h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ToolLandingGuide
+    toolName="PintCalc CADR Air Purifier Calculator"
+    lastTested="2026-12-22"
+    answerSummary="Under the AHAM 2/3 rule (4.8 air changes per hour at an 8 ft ceiling), a 300 sq ft bedroom needs at least 200 CFM Smoke CADR (340 m³/h), and a 500 sq ft living room needs 334 CFM CADR (567 m³/h). For 10 ft ceilings or wildfire smoke (6 ACH), multiply room volume by target ACH and divide by 60."
+    steps={[
+      { title: 'Measure floor area and ceiling height', detail: 'Include open-concept hallways connected without a door, because air mixes continuously across open spans.' },
+      { title: 'Pick your target ACH', detail: 'Use 4.8 ACH for standard AHAM Verifide sizing, 5.0 ACH for pet dander/allergies, or 6.0 ACH for wildfire smoke events.' },
+      { title: 'Compare against Smoke CADR (not Pollen)', detail: 'Smoke particles (0.09–1.0 μm) are the hardest to capture, making Smoke CADR the strictest real-world benchmark.' },
+    ]}
+    workedExample={{
+      scenario: 'Open living room measuring 450 sq ft with 10 ft ceilings during wildfire smoke season (target 5.0 ACH).',
+      inputs: [
+        { label: 'Floor Area', value: '450 sq ft (41.8 m²)' },
+        { label: 'Ceiling Height', value: '10 ft (3.05 m)' },
+        { label: 'Room Volume', value: '4,500 cu ft' },
+        { label: 'Target ACH', value: '5.0 ACH' },
+      ],
+      outputs: [
+        { label: 'Required CADR (CFM)', value: '375 CFM' },
+        { label: 'Required Airflow (m³/h)', value: '637 m³/h' },
+        { label: 'Standard 8 ft 2/3 Rule (underestimates)', value: '300 CFM' },
+      ],
+      note: 'Notice why ceiling height matters: the simple 2/3 rule assumes an 8 ft ceiling and would under-size this 10 ft room by 75 CFM (20%).',
+    }}
+    methodology={{
+      summary: 'Air purifier Clean Air Delivery Rate (CADR) measures cubic feet per minute (CFM) of filtered air delivered at maximum speed under ANSI/AHAM AC-1. Dividing room cubic volume times target air changes per hour (ACH) by 60 minutes yields the exact required CFM.',
+      formula: 'Required_CADR_CFM = ceil((Area_sqFt × Ceiling_ft × Target_ACH) / 60)\nAirflow_m3h = Required_CADR_CFM × 1.699',
+      sources: [
+        { label: 'AHAM Verifide Room Air Cleaner Program (ANSI/AHAM AC-1)', url: 'https://www.ahamdir.com/room-air-cleaners/' },
+        { label: 'U.S. EPA Guide to Air Cleaners in the Home', url: 'https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home' },
+      ],
+    }}
+    limitations={[
+      'CADR only measures particulate removal (smoke, dust, pollen) — it does NOT measure VOC, formaldehyde, or cooking gas capture, which depend on activated carbon pellet weight.',
+      'Published CADR is measured at maximum fan speed (often 50–60 dBA). If you plan to run the purifier on quiet sleep mode at night, buy a unit rated 1.4× to 1.8× higher than the minimum CFM above.',
+      'Air purifiers do not remove moisture or prevent mold growth on damp basement walls — pair filtration with a properly sized dehumidifier if indoor RH exceeds 55%.',
+    ]}
+    concept={{
+      heading: 'Smoke CADR vs. Dust CADR vs. Pollen CADR',
+      paragraphs: [
+        'AHAM-certified air purifiers report three separate CADR scores because particle size changes filter capture efficiency: Smoke (0.09–1.0 microns), Dust (0.5–3.0 microns), and Pollen (5.0–11.0 microns).',
+        'Because sub-micron smoke particles are the hardest for HEPA media to trap, Smoke CADR is almost always the lowest of the three numbers. Sizing your room using Smoke CADR ensures Dust and Pollen filtration automatically exceed your target ACH.',
+      ],
+    }}
+    faqs={[
+      {
+        question: 'What is a good CADR for a 300 sq ft bedroom?',
+        answer: 'For a 300 sq ft bedroom with an 8 ft ceiling, the AHAM 2/3 rule requires at least 200 CFM Smoke CADR (340 m³/h) for 4.8 air changes per hour. If you want quiet nighttime operation on medium speed, look for 260–320 CFM max CADR.',
+      },
+      {
+        question: 'Can two smaller air purifiers replace one high-CADR unit?',
+        answer: 'Yes — CADR is additive in the same open room. Two 200 CFM purifiers placed on opposite walls deliver 400 CFM combined and often run quieter on medium speed than a single 400 CFM unit running at max speed.',
+      },
+    ]}
+  />
+
+  <TopicClusterLinks
+    heading="Complete your indoor air setup"
+    pillar={{ title: 'Dehumidifier Size Calculator', href: '/' }}
+    relatedTools={[
+      { title: 'Dehumidifier Size Calculator (DOE 2019)', href: '/', desc: 'Keep relative humidity between 40–50% to prevent mold spores before filtering air.' },
+      { title: 'DOE 2019 Dehumidifier Size Chart (CSV / JSON)', href: '/chart/', desc: 'Full room-size matrix and pre-2019 pint conversion dataset.' },
+    ]}
+    relatedGuides={[
+      { title: 'CADR vs. ACH: Air Purifier Room Size Guide', href: '/guides/cadr-vs-ach-air-purifier-sizing/', desc: 'Why the 2/3 rule misses high ceilings and how to size 1.5× for quiet nighttime sleep mode.' },
+      { title: 'Low-Temperature Basement Dehumidifier Guide (<65°F)', href: '/guides/basement-dehumidifier-low-temp/', desc: 'Prevent coil frosting and excess energy draw in cool basements.' },
+      { title: 'Crawl Space Dehumidifier Size Guide (2026)', href: '/guides/dehumidifier-size-for-crawl-space/', desc: 'Stop damp crawl space air from migrating upward into living rooms and bedrooms.' },
+    ]}
+  />
+
+  <script>
+    import { calculateCadrRoomSize } from '../lib/sizing-engine';
+    import { safeCopyText } from '../lib/checkout-client';
+
+    let mode: 'us' | 'metric' = 'us';
+    const areaEl = document.getElementById('cadr-area') as HTMLInputElement | null;
+    const rangeEl = document.getElementById('cadr-area-range') as HTMLInputElement | null;
+    const ceilEl = document.getElementById('cadr-ceil') as HTMLInputElement | null;
+    const achEl = document.getElementById('cadr-ach') as HTMLSelectElement | null;
+    const btnUs = document.getElementById('cadr-us');
+    const btnM = document.getElementById('cadr-metric');
+    const copyBtn = document.getElementById('cadr-copy');
+    let summary = '';
+
+    function setMode(next: 'us' | 'metric') {
+      if (next === mode || !areaEl || !rangeEl || !ceilEl) return;
+      const a = Number(areaEl.value) || 350;
+      const c = Number(ceilEl.value) || 8;
+      if (next === 'metric') {
+        const m2 = Math.max(4, Math.round(a * 0.092903));
+        areaEl.min = '4'; areaEl.max = '500'; areaEl.step = '2'; areaEl.value = String(m2);
+        rangeEl.min = '8'; rangeEl.max = '140'; rangeEl.step = '2'; rangeEl.value = String(Math.min(140, m2));
+        ceilEl.min = '2'; ceilEl.max = '7.5'; ceilEl.step = '0.1'; ceilEl.value = String(Math.round(c * 0.3048 * 10) / 10);
+      } else {
+        const sf = Math.max(40, Math.round(a / 0.092903));
+        areaEl.min = '40'; areaEl.max = '5000'; areaEl.step = '10'; areaEl.value = String(sf);
+        rangeEl.min = '80'; rangeEl.max = '1500'; rangeEl.step = '10'; rangeEl.value = String(Math.min(1500, sf));
+        ceilEl.min = '6'; ceilEl.max = '24'; ceilEl.step = '0.5'; ceilEl.value = String(Math.round((c / 0.3048) * 2) / 2);
+      }
+      mode = next;
+      const setTxt = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('cadr-area-lbl', next === 'us' ? 'sq ft' : 'm²');
+      setTxt('cadr-ceil-lbl', next === 'us' ? 'ft' : 'm');
+      if (btnUs && btnM) {
+        btnUs.style.background = next === 'us' ? 'var(--surface)' : 'transparent';
+        btnUs.style.color = next === 'us' ? 'var(--ink)' : 'var(--muted)';
+        btnM.style.background = next === 'metric' ? 'var(--surface)' : 'transparent';
+        btnM.style.color = next === 'metric' ? 'var(--ink)' : 'var(--muted)';
+      }
+      calc();
+    }
+
+    function calc() {
+      if (!areaEl || !ceilEl || !achEl) return;
+      const rawA = Number(areaEl.value) || (mode === 'us' ? 350 : 32);
+      const rawC = Number(ceilEl.value) || (mode === 'us' ? 8 : 2.4);
+      const ach = Number(achEl.value) || 4.8;
+      const res = calculateCadrRoomSize({
+        areaSqFt: mode === 'us' ? rawA : rawA / 0.092903,
+        ceilingFt: mode === 'us' ? rawC : rawC / 0.3048,
+        targetAch: ach,
+      });
+      const setTxt = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      if (mode === 'us') {
+        setTxt('cadr-out-primary', String(res.requiredCadrCfm));
+        setTxt('cadr-out-unit', 'CFM CADR');
+        setTxt('cadr-out-m3h', `${res.requiredAirflowM3h} m³/h`);
+      } else {
+        setTxt('cadr-out-primary', String(res.requiredAirflowM3h));
+        setTxt('cadr-out-unit', 'm³/h CADR');
+        setTxt('cadr-out-m3h', `${res.requiredCadrCfm} CFM`);
+      }
+      setTxt('cadr-out-23', `${res.ahamTwoThirdsCfm} CFM`);
+      summary = `PintCalc CADR Spec — Room: ${Math.round(res.areaSqFt)} sq ft (${res.areaSqM} m²), Ceiling: ${res.ceilingFt.toFixed(1)} ft, Target: ${res.targetAch} ACH => Min Required CADR: ${res.requiredCadrCfm} CFM (${res.requiredAirflowM3h} m³/h).`;
+    }
+
+    rangeEl?.addEventListener('input', () => { if (areaEl && rangeEl) areaEl.value = rangeEl.value; calc(); });
+    areaEl?.addEventListener('input', () => { if (areaEl && rangeEl) rangeEl.value = String(Math.min(Number(rangeEl.max), Number(areaEl.value) || 0)); calc(); });
+    ceilEl?.addEventListener('input', calc);
+    achEl?.addEventListener('change', calc);
+    btnUs?.addEventListener('click', () => setMode('us'));
+    btnM?.addEventListener('click', () => setMode('metric'));
+    copyBtn?.addEventListener('click', async () => {
+      const ok = await safeCopyText(summary);
+      if (ok && copyBtn) {
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = '✓ Spec Copied';
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      }
+    });
+    calc();
+  </script>
+</BaseLayout>

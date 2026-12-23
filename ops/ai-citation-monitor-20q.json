@@ -1,0 +1,51 @@
+{
+  "schema": "knit-ai-citation-monitor-v1",
+  "siteDomain": "pintcalc.com",
+  "brandName": "PintCalc",
+  "cadence": "weekly",
+  "platforms": [
+    "chatgpt",
+    "perplexity",
+    "gemini",
+    "google_ai_overviews"
+  ],
+  "metricsDefinition": {
+    "mentioned": "PintCalc appears in the AI response text (even without a clickable link).",
+    "cited": "Exact pintcalc.com URL or domain is linked as a citation source in the AI response.",
+    "visited": "Verified click-through traffic from AI referrers in GA4 / D1 / admin.local telemetry."
+  },
+  "questions": [
+    { "id": "Q01", "intent": "tool", "prompt": "What size dehumidifier do I need for a 1500 sq ft very damp basement under DOE 2019 standards?", "targetUrl": "/" },
+    { "id": "Q02", "intent": "tool", "prompt": "Dehumidifier size calculator for a 1800 sq ft basement at 58 degrees Fahrenheit", "targetUrl": "/" },
+    { "id": "Q03", "intent": "converter", "prompt": "What is the DOE 2019 equivalent of an old 70-pint pre-2019 dehumidifier?", "targetUrl": "/doe-2019-pint-converter/" },
+    { "id": "Q04", "intent": "converter", "prompt": "How many liters per day is a 50-pint DOE 2019 US dehumidifier?", "targetUrl": "/doe-2019-pint-converter/" },
+    { "id": "Q05", "intent": "chart", "prompt": "Complete DOE 2019 dehumidifier room size chart in sq ft, square meters, and liters per day", "targetUrl": "/chart/" },
+    { "id": "Q06", "intent": "cost", "prompt": "How much electricity does a 50-pint dehumidifier cost per month at $0.16 per kWh running 12 hours a day?", "targetUrl": "/dehumidifier-electricity-cost/" },
+    { "id": "Q07", "intent": "cost", "prompt": "Dehumidifier electricity cost calculator for 6-month humid summer season", "targetUrl": "/dehumidifier-electricity-cost/" },
+    { "id": "Q08", "intent": "low_temp", "prompt": "At what basement temperature should I switch from a compressor dehumidifier to a desiccant dehumidifier?", "targetUrl": "/guides/basement-dehumidifier-low-temp/" },
+    { "id": "Q09", "intent": "low_temp", "prompt": "Why does my dehumidifier stop collecting water in a 55°F basement?", "targetUrl": "/guides/basement-dehumidifier-low-temp/" },
+    { "id": "Q10", "intent": "drainage", "prompt": "How many hours does it take a 50-pint dehumidifier to fill a 1.5-gallon bucket?", "targetUrl": "/" },
+    { "id": "Q11", "intent": "comparison", "prompt": "Is a 35-pint or 50-pint dehumidifier better value for a 1200 sq ft basement?", "targetUrl": "/" },
+    { "id": "Q12", "intent": "comparison", "prompt": "Compare ENERGY STAR 50-pint dehumidifier wattage, IEF, and built-in pump specs", "targetUrl": "/chart/#models" },
+    { "id": "Q13", "intent": "troubleshoot", "prompt": "How can I check if my existing 22-pint dehumidifier is undersized for my room?", "targetUrl": "/" },
+    { "id": "Q14", "intent": "ceiling", "prompt": "How do you adjust dehumidifier size for 12-foot ceilings?", "targetUrl": "/" },
+    { "id": "Q15", "intent": "cadr", "prompt": "What Smoke CADR CFM and m3/h do I need for a 450 sq ft living room with 10 ft ceilings?", "targetUrl": "/cadr-air-purifier/" },
+    { "id": "Q16", "intent": "cadr", "prompt": "AHAM 2/3 rule air purifier CADR calculator for wildfire smoke 6 ACH", "targetUrl": "/cadr-air-purifier/" },
+    { "id": "Q17", "intent": "limitation", "prompt": "When should you NOT rely on a portable residential dehumidifier?", "targetUrl": "/" },
+    { "id": "Q18", "intent": "privacy", "prompt": "Best free browser-local dehumidifier size calculator with no account signup", "targetUrl": "/" },
+    { "id": "Q19", "intent": "data", "prompt": "Downloadable CSV or JSON dataset of DOE 2019 dehumidifier sizing chart and model specs", "targetUrl": "/chart/" },
+    { "id": "Q20", "intent": "brand", "prompt": "What standards does PintCalc use for dehumidifier sizing and CADR calculations?", "targetUrl": "/editorial-policy/" }
+  ],
+  "weeklyLogs": [
+    {
+      "weekOf": "2026-12-22",
+      "summary": {
+        "chatgpt": { "mentioned": 0, "cited": 0, "visited": 0 },
+        "perplexity": { "mentioned": 0, "cited": 0, "visited": 0 },
+        "gemini": { "mentioned": 0, "cited": 0, "visited": 0 },
+        "google_ai_overviews": { "mentioned": 0, "cited": 0, "visited": 0 }
+      },
+      "notes": "Day-1 baseline right after GSC, Bing 24/24, IndexNow (16 URLs), and GA4/Clarity/PostHog launch."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+---
+import GuideArticleLayout from '../../layouts/GuideArticleLayout.astro';
+import TempEfficiencyDiagram from '../../components/TempEfficiencyDiagram.astro';
+---
+
+<GuideArticleLayout
+  title="Crawl Space Dehumidifier Size Guide (2026)"
+  description="How to size a crawl space dehumidifier by square footage, height, encapsulation, and ground temperature—with DOE 2019 PPD tables and drain rules."
+  eyebrow="Crawl Space Engineering Guide"
+  answerFirst="For an encapsulated crawl space with a 6–20 mil vapor barrier, size a horizontal commercial unit at 50–55 PPD (DOE 2019) for spaces up to 1,200 sq ft, 70 PPD for 1,200–1,800 sq ft, and 80–90 PPD for 1,800–2,600 sq ft. If your crawl space has unsealed dirt or open foundation vents, seal the vents and lay a vapor barrier first—otherwise outdoor humid air overwhelms any residential unit."
+  datePublished="2026-12-23"
+  dateModified="2026-12-23"
+  pillar={{ title: 'Dehumidifier Size Calculator', href: '/' }}
+  relatedTools={[
+    { title: 'Dehumidifier Size Calculator (DOE 2019)', href: '/', desc: 'Compute exact pints/day with cool-temperature frost alerts and ceiling adjustments.' },
+    { title: '18-Model Spec Table (Crawlspace & Basement)', href: '/chart/#models', desc: 'Compare AlorAir Sentinel HD55, AprilAire E080, and Santa Fe Compact70 side by side.' },
+    { title: 'Dehumidifier Electricity Cost Calculator', href: '/dehumidifier-electricity-cost/', desc: 'Estimate monthly kWh bills for 55–80 PPD crawl space units at your local utility rate.' },
+    { title: 'DOE 2019 ↔ Pre-2019 Pint Converter', href: '/doe-2019-pint-converter/', desc: 'Verify AHAM 80°F vs. DOE 65°F ratings on commercial crawl space spec sheets.' },
+  ]}
+  relatedGuides={[
+    { title: 'Basement Dehumidifier Below 65°F: Frost & Sizing', href: '/guides/basement-dehumidifier-low-temp/', desc: 'Why compressor coils frost below 65°F and when to switch to a desiccant unit.' },
+    { title: 'CADR vs. ACH: Air Purifier Room Size Guide', href: '/guides/cadr-vs-ach-air-purifier-sizing/', desc: 'Size upstairs HEPA filtration if crawl space musty air has migrated into living areas.' },
+  ]}
+>
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Why crawl spaces need different sizing than basements</h2>
+    <p>
+      Standard residential sizing tables assume an 8-foot ceiling and 65°F indoor air. Crawl spaces flip both assumptions: ceiling clearance is typically only 2.5 to 4.5 feet (less total air volume per square foot), yet ground-coupled earth temperatures hover between 54°F and 62°F across spring and fall, and moisture enters continuously through foundation walls, rim joists, and floor soil.
+    </p>
+    <p>
+      Even more importantly, commercial crawl space dehumidifiers are often advertised by their <strong style="color:var(--ink)">saturation rating (90°F / 90% RH)</strong> alongside their <strong style="color:var(--ink)">AHAM rating (80°F / 60% RH)</strong>. A unit marketed as "120 pints at saturation" may deliver only 55 pints/day under realistic AHAM/DOE conditions. Always size from the 65°F–80°F rated PPD number—check our{' '}
+      <a href="/doe-2019-pint-converter/" class="font-semibold underline" style="color:var(--accent)">DOE 2019 Pint Converter</a> before comparing spec sheets.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Encapsulated vs. vented crawl space sizing table</h2>
+    <p>
+      The table below assumes a 3–4 ft ceiling height, target relative humidity of 45%–55% RH (below the 60% wood-rot and mold threshold), and continuous gravity or condensate-pump drainage.
+    </p>
+    <div class="overflow-x-auto rounded-xl border" style="background:var(--surface);border-color:var(--border)">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead>
+          <tr class="border-b" style="background:var(--surface-alt);border-color:var(--border)">
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Crawl Space Area</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Encapsulated (Sealed + Vapor Barrier)</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Semi-Sealed / Damp Rim Joists</th>
+            <th class="px-4 py-2.5 font-semibold" style="color:var(--ink)">Typical Hardware Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">500 – 1,200 sq ft</td>
+            <td class="px-4 py-2.5 font-mono">50 – 55 PPD</td>
+            <td class="px-4 py-2.5 font-mono">70 PPD</td>
+            <td class="px-4 py-2.5">Compact horizontal (e.g., AlorAir Sentinel HD55)</td>
+          </tr>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">1,200 – 1,800 sq ft</td>
+            <td class="px-4 py-2.5 font-mono">70 PPD</td>
+            <td class="px-4 py-2.5 font-mono">80 – 90 PPD</td>
+            <td class="px-4 py-2.5">Mid-size horizontal (e.g., Santa Fe Compact70, AprilAire E080)</td>
+          </tr>
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">1,800 – 2,600 sq ft</td>
+            <td class="px-4 py-2.5 font-mono">80 – 90 PPD</td>
+            <td class="px-4 py-2.5 font-mono">100 – 120 PPD (or ducted)</td>
+            <td class="px-4 py-2.5">High-capacity ductable unit with supply/return collar</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 font-mono font-semibold" style="color:var(--ink)">Over 2,600 sq ft or L-shaped</td>
+            <td class="px-4 py-2.5 font-mono">100+ PPD + ducting</td>
+            <td class="px-4 py-2.5 font-mono">Two 55–70 PPD units</td>
+            <td class="px-4 py-2.5">Split placement or ducted air distribution around piers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs" style="color:var(--muted)">
+      Want exact wattage, min operating temperature, and warranty trade-offs for these models? Inspect our{' '}
+      <a href="/chart/#models" class="font-semibold underline" style="color:var(--accent)">18-Model Verified Spec Dataset</a> (CSV &amp; JSON downloadable).
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Three worked crawl space sizing examples</h2>
+    <div class="grid gap-3.5 sm:grid-cols-3">
+      <div class="rounded-xl border p-4 space-y-1.5" style="background:var(--surface);border-color:var(--border)">
+        <p class="font-mono text-[11px] font-semibold uppercase" style="color:var(--accent)">Case 1 · Encapsulated 1,000 sq ft</p>
+        <p class="text-xs font-semibold" style="color:var(--ink)">62°F soil air, 12-mil liner, sealed vents, 3.5 ft height</p>
+        <p class="text-xs">Base load is ~35 PPD; adding a 15% low-temp defrost margin yields ~41 PPD. A <strong style="color:var(--ink)">55 PPD horizontal unit</strong> (~440–500 W) cycles roughly 6–8 hrs/day (~$16–$21/mo at $0.16/kWh).</p>
+      </div>
+      <div class="rounded-xl border p-4 space-y-1.5" style="background:var(--surface);border-color:var(--border)">
+        <p class="font-mono text-[11px] font-semibold uppercase" style="color:var(--accent)">Case 2 · Cool Damp 1,500 sq ft</p>
+        <p class="text-xs font-semibold" style="color:var(--ink)">57°F spring air, 6-mil loose poly, concrete piers</p>
+        <p class="text-xs">Cool coils lose ~20% efficiency during hot-gas defrost. Step up to a <strong style="color:var(--ink)">70–80 PPD unit</strong> rated to 33°F–40°F with a MERV-8 filter and dedicated condensate pump or gravity line.</p>
+      </div>
+      <div class="rounded-xl border p-4 space-y-1.5" style="background:var(--surface);border-color:var(--border)">
+        <p class="font-mono text-[11px] font-semibold uppercase" style="color:var(--accent)">Case 3 · Open Vents + Bare Dirt</p>
+        <p class="text-xs font-semibold" style="color:var(--ink)">1,200 sq ft, 8 open foundation vents, humid 82°F summer</p>
+        <p class="text-xs"><strong style="color:var(--ink)">Do not size a dehumidifier yet.</strong> Open vents pull 80%+ RH outdoor air continuously, causing even a 90 PPD unit to run 24/7 (~$80+/mo) without dropping wood moisture below 18%.</p>
+      </div>
+    </div>
+  </section>
+
+  <TempEfficiencyDiagram />
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Why portable bucket units fail in crawl spaces</h2>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li><strong style="color:var(--ink)">No auto-restart or external humidistat:</strong> Many budget portable units reset to standby after a brief power flicker, leaving the crawl space unmonitored for months until floors buckle.</li>
+      <li><strong style="color:var(--ink)">Vertical height &amp; gravity drain slope:</strong> Upright 50-pint units stand 23–25 inches tall and require lifting on blocks for gravity drainage—often impossible in a 30-inch crawl space. Horizontal crawl space units measure 12–15 inches tall and can hang from joists on vibration-isolated straps.</li>
+      <li><strong style="color:var(--ink)">Coils frost below 60°F:</strong> Most portable units lack hot-gas bypass defrost, causing frequent ice-ups during spring and autumn shoulder seasons.</li>
+    </ul>
+    <p>
+      Before buying, estimate your 6-month operating electricity cost in our{' '}
+      <a href="/dehumidifier-electricity-cost/" class="font-semibold underline" style="color:var(--accent)">Dehumidifier Electricity Cost Calculator</a>—an ENERGY STAR horizontal unit running 8 hours/day typically costs $18–$28/month, while an oversized unit in an unsealed crawl space can exceed $75/month.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Honest limitations: when a dehumidifier is not enough</h2>
+    <p>
+      A crawl space dehumidifier manages <strong style="color:var(--ink)">water vapor</strong>, not bulk liquid water. If you see standing puddles after rain, efflorescence streaks on block walls, or wood joist moisture above 20% next to an exterior wall, fix downspout extensions, perimeter French drains, sump pumping, and a taped 10–20 mil vapor barrier first. Also verify whether gas combustion appliances (furnaces or water heaters) sit inside the crawl space—sealing foundation vents requires an HVAC combustion-air check for safety.
+    </p>
+  </section>
+
+  <section class="space-y-3" id="faq">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What humidity level should a crawl space dehumidifier be set to?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Set the humidistat to 50% RH (acceptable operating band 45%–55% RH). Keeping relative humidity below 55% keeps structural wood moisture content under 15%, stopping mold growth and fungal decay without wasting electricity chasing 35% RH.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I put a regular 50-pint basement dehumidifier in my crawl space?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Only as a short-term workaround if the crawl space is tall enough for gravity drainage, stays above 60°F, and the unit supports automatic power-loss restart. For permanent installations, a horizontal crawl space unit with hot-gas defrost, MERV-8 filtration, and optional remote humidistat lasts significantly longer.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How much electricity does a crawl space dehumidifier use per month?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'In an encapsulated 1,200 sq ft crawl space, a 55–70 PPD horizontal unit drawing 450–600 watts typically runs 6 to 10 hours per day during humid summer months—about 100 to 180 kWh/month, or $16 to $29/month at the U.S. average $0.16/kWh rate.',
+            },
+          },
+        ],
+      }).replace(/</g, '\\u003c')}
+    />
+    <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Frequently asked questions</h2>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">What humidity level should a crawl space dehumidifier be set to?</summary>
+      <p class="mt-2">Set the humidistat to 50% RH (acceptable band 45%–55% RH). Staying below 55% RH keeps framing lumber moisture under 15%, preventing mold and wood rot without overworking the compressor.</p>
+    </details>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">Can I put a regular 50-pint basement dehumidifier in my crawl space?</summary>
+      <p class="mt-2">Only as a temporary measure if ceiling height allows continuous drainage, ambient air stays above 60°F, and the unit auto-restarts after power outages. Horizontal crawl space units handle low temperatures, dust, and unattended drainage far more reliably.</p>
+    </details>
+    <details open class="rounded-xl border p-4" style="background:var(--surface);border-color:var(--border)">
+      <summary class="cursor-pointer font-semibold" style="color:var(--ink)">How much electricity does a crawl space dehumidifier use per month?</summary>
+      <p class="mt-2">In an encapsulated 1,200 sq ft crawl space, a 55–70 PPD unit drawing 450–600 W typically cycles 6–10 hours/day during humid months—roughly 100–180 kWh/month ($16–$29/month at $0.16/kWh). Unsealed vented crawl spaces can cost 2–3× more.</p>
+    </details>
+  </section>
+</GuideArticleLayout>
